@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java Chronicles — Question 001: What is StringBuilder?</title><style>
+:root{
+  --ink:#21212b;--paper:#fffaf0;--yellow:#ffdc55;--red:#ff6668;--mint:#cfe8bc;--sky:#badafb;--purple:#d9c6fc;--shadow:4px 5px 0 var(--ink);
+  font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#eee7db;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#c6baad 0.8px,transparent 0.8px) 0 0/14px 14px;min-height:100vh}
+button{font:inherit}
+.wrap{width:min(100% - 32px,970px);margin:24px auto 40px}
+.masthead{background:var(--ink);color:white;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:3px solid var(--ink);border-radius:12px 12px 0 0}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:var(--yellow);color:var(--ink);width:48px;height:48px;display:grid;place-items:center;font-size:27px;border-radius:8px;transform:rotate(-5deg);flex-shrink:0}
+.brand-text{font-size:clamp(22px,4vw,34px);font-weight:1000;letter-spacing:-1.5px;line-height:1}
+.brand-text em{color:var(--yellow);font-style:normal}
+.issue{font-weight:800;font-size:12px;letter-spacing:.1em;border:1px solid #777;padding:8px 10px;border-radius:5px;text-align:center}
+.book{background:var(--paper);border:3px solid var(--ink);border-top:0;padding:clamp(13px,3.2vw,30px);box-shadow:6px 8px 0 #302f2b}
+.episode{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.episode-name{font-weight:800;font-size:12px;letter-spacing:.055em;text-transform:uppercase}
+.counter{font-weight:800;font-size:12px;color:#555}
+.progress{display:grid;grid-template-columns:repeat(auto-fit,minmax(24px,1fr));gap:5px;margin-bottom:24px}
+.progress button{height:10px;border:1.5px solid var(--ink);border-radius:3px;background:#e4dbcd;padding:0;cursor:pointer}
+.progress button.done{background:var(--yellow)}
+.progress button.current{background:var(--ink)}
+.progress button:focus-visible{outline:3px solid #2171dc;outline-offset:3px}
+.comic-page[hidden]{display:none}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 17px}
+h1{font-family:Impact,"Arial Black",Arial,sans-serif;font-weight:1000;font-size:clamp(32px,5.3vw,55px);line-height:.99;letter-spacing:-.9px;margin:0;text-transform:uppercase;text-shadow:2px 2px 0 var(--yellow)}
+.time{padding:7px 10px;background:var(--yellow);font-size:12px;white-space:nowrap;font-weight:900;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);transform:rotate(2deg)}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.panel{position:relative;isolation:isolate;overflow:hidden;min-height:210px;border:3px solid var(--ink);padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:3px 3px 0 var(--ink)}
+.panel:before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(33,33,43,.15) .8px,transparent .8px) 0 0/7px 7px;mask-image:linear-gradient(130deg,#000,transparent 75%);z-index:-1;pointer-events:none}
+.panel.wide{grid-column:1/-1;min-height:180px}
+.gold{background:#ffe7a0}.blue{background:var(--sky)}.green{background:var(--mint)}.pink{background:#ffbdbd}.purple{background:var(--purple)}.cream{background:#f3e5cd}.teal{background:#a6e4d9}
+.scene{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink)}
+.scene-label{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;background:var(--paper);padding:5px 7px;border:1.5px solid var(--ink)}
+.actors{font-size:clamp(46px,9vw,75px);display:flex;justify-content:center;gap:12px;align-items:center;min-height:85px;line-height:1.2;filter:drop-shadow(2px 3px 0 #2222)}
+.actor-pair{justify-content:space-evenly}
+.fx{font-family:Impact,"Arial Black",Arial,sans-serif;font-size:clamp(23px,4.5vw,40px);font-weight:1000;font-style:italic;text-transform:uppercase;line-height:.95;transform:rotate(-8deg);color:#201e25;text-shadow:-1px -1px 0 white,2px 2px 0 white;max-width:60%;text-align:center}
+.bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px 18px 18px 4px;padding:12px 14px;line-height:1.42;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
+.bubble strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.bubble.right{border-radius:18px 18px 4px 18px;margin-left:10%}
+.bubble.reply{margin-left:8%;background:#fffdf2}
+.narration{font-family:Georgia,serif;font-weight:bold;font-style:italic;line-height:1.4;font-size:14px;border:2px solid var(--ink);background:#fff6d4;padding:8px 10px;transform:rotate(-.5deg);align-self:flex-start}
+.terminal{background:#252b37;color:#f7f2e9;border:2px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:3px 3px 0 #25212b}
+.terminal-top{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px;background:#3b4251;padding:8px 10px;font-weight:700;color:#e0e5ed}
+.dots{color:#ff7474;letter-spacing:2px}
+pre{font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;margin:0;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.kw{color:#ffb4e2}.ann{color:#ffd56a}.str{color:#baf0a5}.comment{color:#a9b6ca}.err{color:#ff9d9d}.ok{color:#b9f3c5}
+.code-panel .actors{min-height:55px;font-size:46px}
+.code-panel.wide .terminal{margin:2px 0}
+.ticket{background:#fffaf0;border:2px solid var(--ink);padding:10px 12px;box-shadow:3px 3px 0 var(--ink);font-size:14px;line-height:1.4}
+.ticket b{font-size:12px;background:var(--blue,#badafb);padding:3px 6px;display:inline-block;margin-bottom:5px}
+.ticket ul{padding-left:18px;margin:5px 0 0}
+.sfx{display:inline-block;background:#ffdc55;border:2px solid var(--ink);font-family:Impact,"Arial Black",Arial,sans-serif;font-weight:1000;font-size:27px;padding:6px 10px;transform:rotate(-4deg);box-shadow:2px 2px 0 var(--ink)}
+.navigation{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:25px;border-top:2px dashed #b5ab99;padding-top:18px}
+.navbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 17px;font-size:15px;font-weight:900;cursor:pointer;border:2px solid var(--ink);background:#fff;border-radius:5px;box-shadow:3px 3px 0 var(--ink);min-height:48px}
+.navbtn.next{background:var(--yellow)}
+.navbtn:disabled{opacity:.36;cursor:not-allowed;box-shadow:none}
+.navbtn:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.navbtn:focus-visible{outline:3px solid #2171dc;outline-offset:4px}
+.pagenum{font-weight:900;font-size:12px;text-align:center}
+footer{margin:18px 0 0;text-align:center;color:#4e4a44;font-size:12px;font-weight:700}
+@media(max-width:620px){
+ .wrap{width:calc(100% - 22px);margin-top:12px}.masthead{padding:13px 11px;gap:6px}.logo{width:36px;height:36px;font-size:21px}.brand{gap:8px}.issue{font-size:10px;padding:6px}.book{padding:14px 12px}.episode-name{font-size:10px}.progress{margin-bottom:20px}.panels{grid-template-columns:1fr;gap:13px}.panel{min-height:unset;padding:12px}.panel.wide{grid-column:auto}.actors{min-height:72px}.page-heading{align-items:flex-start}h1{font-size:34px;max-width:72%}.time{font-size:10px;padding:6px}.bubble{font-size:14px}.navigation{gap:6px}.navbtn{padding:11px 8px;font-size:14px}pre{font-size:12px}.fx{font-size:28px}
+}
+@media(prefers-reduced-motion:no-preference){.comic-page:not([hidden]){animation:arrive .22s ease-out}@keyframes arrive{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media print{body{background:white}.wrap{width:100%;margin:0}.book{box-shadow:none}.progress,.navigation,footer,.counter{display:none}.comic-page[hidden]{display:block}.comic-page{break-before:page}.comic-page:first-of-type{break-before:auto}.panel{break-inside:avoid}}
+
+.journey-link{display:inline-block;color:var(--ink);font-weight:800;font-size:12px;margin:0 0 10px;text-decoration:none}
+.journey-link:hover{text-decoration:underline}.journey-link:focus-visible,.copy:focus-visible{outline:3px solid #2171dc;outline-offset:3px}
+.end-link{color:var(--ink);font-weight:900;text-decoration:none}.end-link:hover{text-decoration:underline}
+.code-meta{min-width:0;flex:1;overflow-wrap:anywhere}.code-file{overflow-wrap:anywhere}
+.copy{color:#e0e5ed;font:inherit;font-size:10px;border:1px solid #778195;background:transparent;border-radius:3px;padding:3px 5px;cursor:pointer;flex-shrink:0;min-height:24px}
+.copy:hover{background:#252b37}.copy-symbol:before{content:"Copy"}.copy.copied{color:#b9f3c5}
+.sources{font-size:12px;text-align:center;margin:10px 0;color:#4e4a44}.sources a{color:var(--ink)}
+@media(max-width:620px){.brand-text{font-size:clamp(19px,5.5vw,26px)}.issue{white-space:nowrap}.time{flex-shrink:0}.actors{flex-wrap:wrap}h1{font-size:clamp(25px,6.5vw,34px)}}
+@media print{.journey-link,.copy{display:none}}
+</style></head>
+<body><main class="wrap"><a class="journey-link" href="https://github.com/sabareeshrao/Java-Comic-/blob/main/index.html">← All episodes</a>
+<header class="masthead"><div class="brand"><div class="logo" aria-hidden="true">☕</div><div class="brand-text">JAVA <em>CHRONICLES</em></div></div><div class="issue">INTERVIEW<br>QUESTION 001</div></header>
+<div class="book"><div class="episode"><span class="episode-name">What is the StringBuilder class?</span><span class="counter" id="counter" aria-live="polite">Page 1 of 8</span></div><nav class="progress" id="progress" aria-label="Jump to comic page"></nav>
+<article class="comic-page" aria-labelledby="p1"><div class="page-heading"><h1 id="p1" tabindex="-1">The report that grew too big.</h1><span class="time">9:20 AM</span></div><div class="panels">
+<section class="panel gold">
+<div class="scene"><span class="scene-label">GeoSurvey Operations · QA desk</span></div>
+<div class="actors">👩‍🔬 🗺️</div>
+<div class="bubble"><strong>Priya · QA Engineer</strong>Alex, after our survey validator checks imported points, the operations team needs a readable report listing every rejected point.</div>
+</section>
+<section class="panel blue">
+<div class="actors">👨‍💻 📋</div>
+<div class="bubble"><strong>Alex · Java Developer</strong>So the GIS validator has already found the issues. My Java task is to format them into one report, right?</div>
+<div class="bubble reply"><strong>Priya</strong>Exactly. No map calculations in this ticket.</div>
+</section>
+<section class="panel purple">
+<div class="ticket"><b>JIRA · GEO-REPORT-017</b><br><strong>Generate validation report text</strong><ul><li>Start with the survey project code.</li><li>List every validation issue on its own line.</li><li>End with the number of issues.</li><li>Support long lists without unnecessarily rebuilding text.</li></ul></div>
+<div class="bubble"><strong>Alex</strong>Easy! I&#x27;ll use a String and add one line at a time.</div>
+</section>
+<section class="panel green">
+<div class="actors">🧔 ☕</div>
+<div class="bubble"><strong>Sam · Senior Java Developer</strong>Before you merge it, show me how that string grows. This report might have thousands of lines.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p2"><div class="page-heading"><h1 id="p2" tabindex="-1">The problem with +=.</h1><span class="time">10:05 AM</span></div><div class="panels">
+<section class="panel blue code-panel wide">
+<div class="scene"><span class="scene-label">Existing method · first approach</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-file">ValidationReport.java · before</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">static</span> String buildReport(String projectCode,
+                          List&lt;String&gt; issues) {
+    String report = <span class="str">&quot;Survey &quot;</span> + projectCode + <span class="str">&quot;\n&quot;</span>;
+
+    <span class="kw">for</span> (String issue : issues) {
+        report += <span class="str">&quot;- &quot;</span> + issue + <span class="str">&quot;\n&quot;</span>;
+    }
+
+    report += <span class="str">&quot;Issues: &quot;</span> + issues.size() + <span class="str">&quot;\n&quot;</span>;
+    <span class="kw">return</span> report;
+}</pre></div>
+<div class="bubble"><strong>Alex</strong>For each issue, concatenate another line. Then return the whole String.</div>
+</section>
+<section class="panel pink">
+<div class="actors">🧔 🔍</div>
+<div class="bubble"><strong>Sam</strong>A String is immutable. report += doesn&#x27;t modify an existing String object. It computes a new result and assigns that result back to report.</div>
+</section>
+<section class="panel gold">
+<div class="actors">👨‍💻 🤔</div>
+<div class="bubble"><strong>Alex</strong>So as the text gets larger, repeating that inside the loop can keep constructing longer intermediate strings?</div>
+<div class="bubble reply"><strong>Sam</strong>Right. That repeated work can be wasteful. A single concatenation expression is a different situation; don&#x27;t ban + everywhere.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p3"><div class="page-heading"><h1 id="p3" tabindex="-1">Same text. Different object.</h1><span class="time">10:20 AM</span></div><div class="panels">
+<section class="panel purple">
+<div class="actors">🧔 👨‍💻</div>
+<div class="bubble"><strong>Sam</strong>Let&#x27;s take the report heading out of the loop for a tiny experiment. Watch what happens to the original text.</div>
+</section>
+<section class="panel blue code-panel wide">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-file">Scratch experiment · inside main</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>String original = <span class="str">&quot;Survey&quot;</span>;
+String changed = original + <span class="str">&quot; SUR-101&quot;</span>;
+System.out.println(original);
+System.out.println(changed);
+
+StringBuilder builder = <span class="kw">new</span> StringBuilder(<span class="str">&quot;Survey&quot;</span>);
+builder.append(<span class="str">&quot; SUR-101&quot;</span>);
+System.out.println(builder);</pre></div>
+</section>
+<section class="panel green code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-file">Expected output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">Survey
+Survey SUR-101
+Survey SUR-101</span></pre></div>
+<div class="bubble"><strong>Alex</strong>The original String still says Survey. The StringBuilder itself now contains the appended text.</div>
+</section>
+<section class="panel gold">
+<div class="actors">👨‍💻 💡</div>
+<div class="bubble"><strong>Sam</strong>Exactly. StringBuilder is Java&#x27;s mutable character sequence. It&#x27;s in java.lang, so we don&#x27;t need to import it. append changes the builder and returns that same builder, which lets us chain calls.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p4"><div class="page-heading"><h1 id="p4" tabindex="-1">Replace the loop.</h1><span class="time">10:45 AM</span></div><div class="panels">
+<section class="panel gold">
+<div class="actors">👨‍💻 ⌨️</div>
+<div class="bubble"><strong>Alex</strong>I&#x27;ll create com.gisjava.report in the training project&#x27;s src/main/java, then add ValidationReport.java. In IntelliJ: right-click java → New → Package, then right-click the package → New → Java Class. I&#x27;ll paste this complete class.</div>
+</section>
+<section class="panel blue code-panel wide">
+<div class="scene"><span class="scene-label">New implementation</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-file">src/main/java/com/gisjava/report/ValidationReport.java</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.report;
+
+<span class="kw">import</span> java.util.List;
+
+<span class="kw">public</span> <span class="kw">class</span> ValidationReport {
+    <span class="kw">public</span> <span class="kw">static</span> String buildReport(
+            String projectCode, List&lt;String&gt; issues) {
+        StringBuilder report = <span class="kw">new</span> StringBuilder();
+
+        report.append(<span class="str">&quot;Survey &quot;</span>)
+              .append(projectCode).append(<span class="str">&#x27;\n&#x27;</span>);
+
+        <span class="kw">for</span> (String issue : issues) {
+            report.append(<span class="str">&quot;- &quot;</span>)
+                  .append(issue).append(<span class="str">&#x27;\n&#x27;</span>);
+        }
+
+        report.append(<span class="str">&quot;Issues: &quot;</span>)
+              .append(issues.size()).append(<span class="str">&#x27;\n&#x27;</span>);
+
+        <span class="kw">return</span> report.toString();
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> main(String[] args) {
+        List&lt;String&gt; issues = List.of(
+            <span class="str">&quot;P-014: latitude out of range&quot;</span>,
+            <span class="str">&quot;P-022: missing elevation&quot;</span>,
+            <span class="str">&quot;P-031: duplicate point ID&quot;</span>
+        );
+        System.out.print(buildReport(<span class="str">&quot;SUR-101&quot;</span>, issues));
+    }
+}</pre></div>
+<div class="bubble"><strong>Alex</strong>The builder starts empty. Each append adds text or an integer to it, and the final toString gives the caller a String. The original output format stays exactly the same.</div>
+</section>
+<section class="panel purple">
+<div class="actors">🧔 👍</div>
+<div class="bubble"><strong>Sam</strong>Good. Notice report is a local variable. Every call gets a fresh builder.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p5"><div class="page-heading"><h1 id="p5" tabindex="-1">Does it actually work?</h1><span class="time">11:30 AM</span></div><div class="panels">
+<section class="panel blue code-panel wide">
+<div class="actors">👨‍💻 💻</div>
+<div class="bubble"><strong>Alex</strong>Save Ctrl+S. In PowerShell at the project root, make sure the JDK is configured and run these commands.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-file">Compile and launch</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>javac -d out src/main/java/com/gisjava/report/ValidationReport.java
+if ($LASTEXITCODE -ne 0) { throw &#x27;Compile failed&#x27; }
+java -cp out com.gisjava.report.ValidationReport</pre></div>
+</section>
+<section class="panel green code-panel">
+<div class="actors actor-pair">💻 ✅ <span class="sfx">REPORT READY!</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-file">Verified console output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">Survey SUR-101
+- P-014: latitude out of range
+- P-022: missing elevation
+- P-031: duplicate point ID
+Issues: 3</span></pre></div>
+<div class="bubble"><strong>Priya</strong>That matches the requested report. The issues come from existing validators; we are only formatting them.</div>
+</section>
+<section class="panel purple">
+<div class="actors">🧔 🧪</div>
+<div class="bubble"><strong>Sam</strong>Now test an empty issue list. We should still print the header and Issues: 0. Don&#x27;t just assume the loop works.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p6"><div class="page-heading"><h1 id="p6" tabindex="-1">The edge case.</h1><span class="time">1:15 PM</span></div><div class="panels">
+<section class="panel blue code-panel wide">
+<div class="bubble"><strong>Alex</strong>I&#x27;ll create ValidationReportCheck.java in the same package under src/test/java. This is a plain Java smoke check, not JUnit.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-file">src/test/java/com/gisjava/report/ValidationReportCheck.java</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.report;
+
+<span class="kw">import</span> java.util.List;
+
+<span class="kw">public</span> <span class="kw">class</span> ValidationReportCheck {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> main(String[] args) {
+        String actual = ValidationReport.buildReport(
+            <span class="str">&quot;SUR-102&quot;</span>, List.of());
+
+        String expected = <span class="str">&quot;Survey SUR-102\nIssues: 0\n&quot;</span>;
+
+        <span class="kw">if</span> (!actual.equals(expected)) {
+            <span class="kw">throw</span> <span class="kw">new</span> AssertionError(<span class="str">&quot;Empty report failed&quot;</span>);
+        }
+
+        System.out.println(<span class="str">&quot;PASS: empty report&quot;</span>);
+    }
+}</pre></div>
+</section>
+<section class="panel cream code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-file">Compile the check against the report class</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>javac -cp out -d out src/test/java/com/gisjava/report/ValidationReportCheck.java
+if ($LASTEXITCODE -ne 0) { throw &#x27;Test compile failed&#x27; }
+java -cp out com.gisjava.report.ValidationReportCheck</pre></div>
+</section>
+<section class="panel green code-panel">
+<div class="actors">👩‍🔬 ✅</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-file">Verified console output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">PASS: empty report</span></pre></div>
+<div class="bubble"><strong>Priya</strong>The zero-issue report is clean. That&#x27;s one fewer QA surprise.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p7"><div class="page-heading"><h1 id="p7" tabindex="-1">The little details.</h1><span class="time">2:30 PM</span></div><div class="panels">
+<section class="panel purple">
+<div class="actors">🧔 🧠</div>
+<div class="bubble"><strong>Sam</strong>Here&#x27;s a catch. toString returns a String containing the builder&#x27;s current text. Later edits to the builder don&#x27;t change the earlier String.</div>
+</section>
+<section class="panel blue code-panel wide">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-file">Scratch experiment · capacity and snapshot</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>StringBuilder builder = <span class="kw">new</span> StringBuilder(32);
+builder.append(<span class="str">&quot;SUR-101&quot;</span>);
+String snapshot = builder.toString();
+
+builder.append(<span class="str">&quot; | QA&quot;</span>);
+System.out.println(snapshot);
+System.out.println(builder);
+System.out.println(builder.length());</pre></div>
+</section>
+<section class="panel green code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-file">Verified output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">SUR-101
+SUR-101 | QA
+12</span></pre></div>
+<div class="bubble"><strong>Alex</strong>The snapshot stays SUR-101. The builder grows to 12 characters.</div>
+</section>
+<section class="panel gold">
+<div class="actors">🧔 ☕</div>
+<div class="bubble"><strong>Sam</strong>Capacity is how much character storage is currently available before the builder needs to grow. I started with room for 32 characters here; the default empty builder starts with capacity 16. It expands as needed. length counts the characters currently used. You can also insert or delete characters.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p8"><div class="page-heading"><h1 id="p8" tabindex="-1">The interview.</h1><span class="time">Weeks later</span></div><div class="panels">
+<section class="panel purple">
+<div class="actors">🧑‍💼 👨‍💻</div>
+<div class="bubble"><strong>Interviewer</strong>What is the StringBuilder class in Java? When would you use it?</div>
+</section>
+<section class="panel gold">
+<div class="actors">👨‍💻 💭 🗺️</div>
+<div class="bubble"><strong>Alex</strong>StringBuilder is a mutable character-sequence class in java.lang. I use it when constructing or modifying text repeatedly. For example, in a survey-validation report, I replace String concatenation inside a loop with append calls and convert the final builder to a String using toString().</div>
+</section>
+<section class="panel blue">
+<div class="actors">🧑‍💼 🔍</div>
+<div class="bubble"><strong>Interviewer</strong>What about thread safety and StringBuffer?</div>
+<div class="bubble reply"><strong>Alex</strong>StringBuilder doesn&#x27;t synchronize its operations, so I don&#x27;t share a mutable builder between threads. A local builder per report call is appropriate. StringBuffer synchronizes its methods, but compound shared operations may still need coordination.</div>
+</section>
+<section class="panel green">
+<div class="actors actor-pair">👨‍💻 😎 <span class="sfx">NICE ANSWER!</span></div>
+<div class="bubble"><strong>Interviewer</strong>Would you replace every + with a StringBuilder?</div>
+<div class="bubble reply"><strong>Alex</strong>No. A simple concatenation is readable and the compiler can optimize it. For repeatedly growing text, StringBuilder is a useful choice. I&#x27;d benchmark before claiming a specific speedup.</div>
+<div class="narration">End of Question 001 · What is the StringBuilder class?</div>
+</section>
+</div></article>
+<noscript><p>JavaScript is disabled, so all pages are displayed above.</p></noscript>
+<nav class="navigation" aria-label="Comic navigation"><button type="button" id="prev" class="navbtn" disabled>← Previous</button><span class="pagenum" id="pagenum" aria-live="polite">1 / 8</span><button type="button" id="next" class="navbtn next">Next →</button></nav></div>
+<footer>Fictional GeoSurvey workplace simulation · Synthetic records · Java 21 · Use Previous/Next or keyboard arrows.</footer><div class="sources"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html">Java 21 API — StringBuilder</a></div>
+</main><script>
+(() => {
+  const pages = [...document.querySelectorAll('.comic-page')];
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const counter = document.getElementById('counter');
+  const pagenum = document.getElementById('pagenum');
+  const progress = document.getElementById('progress');
+  let page = 0;
+  const dots = pages.map((p,i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Go to page ' + (i + 1));
+    b.title = 'Page ' + (i+1) + ': ' + p.querySelector('h1').textContent;
+    b.addEventListener('click', () => show(i,true));
+    progress.appendChild(b);
+    return b;
+  });
+  function show(n, move) {
+    page = Math.max(0, Math.min(pages.length-1,n));
+    pages.forEach((p,i) => { p.hidden = i !== page; });
+    dots.forEach((d,i) => {
+      d.classList.toggle('done',i<page);
+      d.classList.toggle('current',i===page);
+      if(i===page) d.setAttribute('aria-current','page');
+      else d.removeAttribute('aria-current');
+    });
+    prev.disabled = page===0;
+    next.disabled = page===pages.length-1;
+    counter.textContent = 'Page ' + (page+1) + ' of ' + pages.length;
+    pagenum.textContent = (page+1) + ' / ' + pages.length;
+    if(move) {
+      pages[page].querySelector('h1').focus({preventScroll:true});
+      document.querySelector('.book').scrollIntoView({behavior:'auto',block:'start'});
+    }
+  }
+  prev.addEventListener('click',()=>show(page-1,true));
+  next.addEventListener('click',()=>show(page+1,true));
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat) return;
+    if(e.key==='ArrowLeft'&&page>0){e.preventDefault();show(page-1,true);}
+    if(e.key==='ArrowRight'&&page<pages.length-1){e.preventDefault();show(page+1,true);}
+  });
+  show(0,false);
+  document.querySelectorAll('.copy').forEach(button => {
+    button.addEventListener('click', async () => {
+      const code = button.closest('.terminal').querySelector('pre').textContent;
+      let copied = false;
+      try {
+        if (navigator.clipboard) { await navigator.clipboard.writeText(code); copied = true; }
+      } catch (_) {}
+      if (!copied) {
+        const field = document.createElement('textarea');
+        field.value = code;
+        field.style.position = 'fixed'; field.style.opacity = '0';
+        document.body.appendChild(field); field.select();
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        field.remove();
+      }
+      if (copied) {
+        button.classList.add('copied'); button.textContent = 'Copied';
+        button.setAttribute('aria-label', 'Code copied');
+        setTimeout(() => {
+          button.innerHTML = '<span class="copy-symbol" aria-hidden="true"></span>';
+          button.classList.remove('copied');
+          button.setAttribute('aria-label', 'Copy code');
+        }, 1600);
+      } else {
+        button.title = 'Copy unavailable. Select the code manually.';
+      }
+    });
+  });
+})();
+</script></body></html>
