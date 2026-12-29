@@ -1,8 +1,5 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Java Chronicles — Internship Day 001: First Day, First Build</title>
 <style>
 :root{
@@ -23,7 +20,7 @@ button{font:inherit}
 .episode{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
 .episode-name{font-weight:800;font-size:12px;letter-spacing:.055em;text-transform:uppercase}
 .counter{font-weight:800;font-size:12px;color:#555}
-.progress{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:24px}
+.progress{display:grid;grid-template-columns:repeat(auto-fit,minmax(24px,1fr));gap:5px;margin-bottom:24px}
 .progress button{height:10px;border:1.5px solid var(--ink);border-radius:3px;background:#e4dbcd;padding:0;cursor:pointer}
 .progress button.done{background:var(--yellow)}
 .progress button.current{background:var(--ink)}
@@ -82,213 +79,500 @@ footer{margin:18px 0 0;text-align:center;color:#4e4a44;font-size:12px;font-weigh
 .method{color:#f7f2e9}
 @media(max-width:620px){.brand-text{font-size:clamp(19px,5.5vw,26px)}.issue{white-space:nowrap}.time{flex-shrink:0}}
 @media print{.journey-link,.copy{display:none}}
-</style>
-</head>
-<body>
-<main class="wrap">
-<a class="journey-link" href="../index.html">← All episodes</a>
-<header class="masthead">
-  <div class="brand"><div class="logo" aria-hidden="true">☕</div><div class="brand-text">JAVA <em>CHRONICLES</em></div></div>
-  <div class="issue">INTERNSHIP<br>DAY 001 / 183</div>
-</header>
-<div class="book">
-<div class="episode"><span class="episode-name">First Day, First Build</span><span class="counter" id="counter" aria-live="polite">Page 1 of 8</span></div>
-<nav class="progress" id="progress" aria-label="Jump to comic page"></nav>
+
+.ui-screen{background:#fffaf0;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:12px;font-size:14px;line-height:1.5}
+.ui-screen strong{display:block;padding-bottom:5px;border-bottom:1px solid #d3c9b9;margin-bottom:7px}.ui-screen ol{margin:0;padding-left:22px}.ui-screen li+li{margin-top:5px}
+.ui-screen code{overflow-wrap:anywhere}.source-links{text-align:center;margin-top:12px;font-size:12px;line-height:1.5}.source-links a{color:var(--ink)}
+.progress button{min-width:0}
+@media(max-width:620px){.page-heading h1{font-size:clamp(24px,6.5vw,34px);overflow-wrap:anywhere}.actors{flex-wrap:wrap}.terminal-top .dots{white-space:nowrap}}
+</style></head>
+<body><main class="wrap">
+<a class="journey-link" href="https://github.com/sabareeshrao/Java-Comic-/blob/main/index.html">← All episodes</a>
+<header class="masthead"><div class="brand"><div class="logo" aria-hidden="true">☕</div><div class="brand-text">JAVA <em>CHRONICLES</em></div></div><div class="issue">INTERNSHIP<br>DAY 001 / 183</div></header>
+<div class="book"><div class="episode"><span class="episode-name">First Day, First Build</span><span class="counter" id="counter" aria-live="polite">Page 1 of 26</span></div><nav class="progress" id="progress" aria-label="Jump to comic page"></nav>
 <article class="comic-page" aria-labelledby="p1"><div class="page-heading"><h1 id="p1" tabindex="-1">First day. First badge.</h1><span class="time">9:00 AM</span></div><div class="panels">
 <section class="panel gold">
 <div class="scene"><span class="scene-label">Reception</span></div>
 <div class="actors">👨‍💻 🎒 ☕</div>
-<div class="bubble"><strong>Alex · Java Intern</strong>Four years of college. One new employee badge. Absolutely no idea where the Java team sits.</div>
+<div class="bubble"><strong>Alex · Java Intern</strong>Four years of college, one new badge. Absolutely no idea where the Java team sits.</div>
 </section>
 <section class="panel purple">
 <div class="actors">👩‍💼 👋</div>
-<div class="bubble"><strong>Maya · Team Lead</strong>Welcome, Alex! You&#x27;ll work on our GeoSurvey Operations Platform. Sam is your mentor.</div>
+<div class="bubble"><strong>Maya · Team Lead</strong>Welcome to the GeoSurvey Operations Platform. You&#x27;ll develop Java software with Sam.</div>
 </section>
 <section class="panel blue">
-<div class="actors">🧔 🗺️ 💻</div>
-<div class="bubble"><strong>Sam · Senior Java Developer</strong>Our survey teams collect site measurements and mapping datasets. Our software tracks projects, processing, quality checks and delivery.</div>
-<div class="bubble reply"><strong>Alex</strong>So... do I need to become a surveyor?</div>
-</section>
-<section class="panel green">
-<div class="actors">🧔 😄</div>
-<div class="bubble"><strong>Sam</strong>Nope. You&#x27;re a Java developer. The GIS team knows the maps; we build the software that helps them work.</div>
-<div class="bubble reply"><strong>Alex</strong>Okay. That sounds much less terrifying.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p2"><div class="page-heading"><h1 id="p2" tabindex="-1">The first ticket.</h1><span class="time">9:40 AM</span></div><div class="panels">
-<section class="panel blue">
-<div class="scene"><span class="scene-label">Team stand-up</span></div>
-<div class="actors">👩‍💼 🧑‍💻 🧔</div>
-<div class="bubble"><strong>Maya</strong>Today&#x27;s assignment is simple: get your development environment working. Don&#x27;t touch production.</div>
-<div class="ticket"><b>JIRA · GEO-I-001</b><br><strong>Verify local Java development</strong><ul><li>Check JDK and Git installation.</li><li>Compile a tiny Java bootstrap.</li><li>Run it and record the successful output.</li></ul></div>
-</section>
-<section class="panel gold">
-<div class="actors">👨‍💻 🤔</div>
-<div class="bubble"><strong>Alex</strong>I thought my first Jira ticket would be some big Spring Boot API!</div>
-<div class="bubble reply"><strong>Sam</strong>First prove you can run one Java class. Then we&#x27;ll worry about Spring.</div>
-</section>
-<section class="panel purple code-panel wide">
-<div class="actors">🧔 💻</div>
-<div class="bubble"><strong>Sam</strong>Open the terminal. Our training project uses Java 21. Check both Java and the compiler.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -version
-javac -version
-git --version</pre></div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p3"><div class="page-heading"><h1 id="p3" tabindex="-1">Wait. Two commands?</h1><span class="time">10:15 AM</span></div><div class="panels">
-<section class="panel pink code-panel">
-<div class="actors">👨‍💻 😳</div>
-<div class="bubble"><strong>Alex</strong>java works! But javac isn&#x27;t recognized. Did I download the wrong thing?</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>openjdk version &quot;21.0.x&quot;
-javac: command not found</pre></div>
-</section>
-<section class="panel purple">
-<div class="actors">🧔 ☕</div>
-<div class="bubble"><strong>Sam</strong>The java launcher runs Java programs. javac compiles source into bytecode. A runtime installation alone might not provide the compiler, or your PATH could be wrong.</div>
-</section>
-<section class="panel blue code-panel">
-<div class="actors">👨‍💻 🔧</div>
-<div class="bubble"><strong>Alex</strong>I&#x27;ll configure the approved JDK and point the IDE and PATH at it. Let me check again.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -version
-javac -version</pre></div>
-</section>
-<section class="panel green code-panel">
-<div class="actors">👨‍💻 ✅</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>openjdk version &quot;21.0.x&quot;
-javac 21.0.x</pre></div>
-<div class="bubble"><strong>Sam</strong>Both tools now report the expected major version. Good. That&#x27;s a JDK: runtime plus development tools.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p4"><div class="page-heading"><h1 id="p4" tabindex="-1">Meet the application.</h1><span class="time">11:10 AM</span></div><div class="panels">
-<section class="panel gold">
 <div class="actors">🧔 🗺️</div>
-<div class="bubble"><strong>Sam</strong>The first thing we&#x27;re going to create is a tiny entry point. The real product will eventually track survey projects, files and quality checks. Today: just a startup message.</div>
-</section>
-<section class="panel blue code-panel">
-<div class="actors">👨‍💻 ⌨️</div>
-<div class="bubble"><strong>Alex</strong>I&#x27;ll create the class in the project&#x27;s bootstrap package.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.bootstrap;
-
-<span class="kw">public</span> <span class="kw">class</span> GeoSurveyBootstrap {
-    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="method">main</span>(String[] args) {
-        System.out.<span class="method">println</span>(<span class="str">&quot;GeoSurvey Operations Platform is ready.&quot;</span>);
-    }
-}</pre></div>
-</section>
-<section class="panel purple">
-<div class="actors">🧔 🤔</div>
-<div class="bubble"><strong>Sam</strong>Why do we write main as static in this entry point?</div>
-<div class="bubble reply"><strong>Alex</strong>The launcher can invoke that method without creating an instance of GeoSurveyBootstrap first.</div>
+<div class="bubble"><strong>Sam · Senior Java Developer</strong>The survey team handles mapping datasets. Our applications track projects, processing, quality checks, approvals and delivery.</div>
 </section>
 <section class="panel green">
-<div class="actors">👨‍💻 💡</div>
-<div class="bubble"><strong>Sam</strong>Exactly. Now save it before you celebrate.</div>
-<div class="bubble reply"><strong>Alex</strong>Saving. My first company class!</div>
+<div class="actors">👨‍💻 😅</div>
+<div class="bubble"><strong>Alex</strong>So I don&#x27;t need to fly a drone?</div>
+<div class="bubble reply"><strong>Sam</strong>No. Today you need to make Java run.</div>
 </section>
 </div></article>
-<article class="comic-page" aria-labelledby="p5"><div class="page-heading"><h1 id="p5" tabindex="-1">The disappearing class.</h1><span class="time">1:15 PM</span></div><div class="panels">
-<section class="panel blue code-panel">
-<div class="scene"><span class="scene-label">From the project root</span></div>
-<div class="actors">👨‍💻 💻</div>
-<div class="bubble"><strong>Alex</strong>Let&#x27;s compile the source.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>javac -d out src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java</pre></div>
-<div class="bubble"><strong>Alex</strong>No compiler errors. Now I run it!</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -cp out GeoSurveyBootstrap</pre></div>
-</section>
-<section class="panel pink code-panel">
-<div class="actors">😱 💥</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative launch error</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="err">Error: Could not find or load main class GeoSurveyBootstrap</span>
-<span class="err">Caused by: java.lang.ClassNotFoundException: GeoSurveyBootstrap</span></pre></div>
-<div class="bubble"><strong>Alex</strong>But I literally just compiled it! Did Java eat my class?</div>
-</section>
-<section class="panel purple">
-<div class="actors">🧔 🔍</div>
-<div class="bubble"><strong>Sam</strong>What&#x27;s on the first line of your source file?</div>
-<div class="bubble reply"><strong>Alex</strong>package com.gisjava.bootstrap; Oh! The class name includes its package.</div>
-</section>
-<section class="panel gold">
-<div class="actors">👨‍💻 🤦</div>
-<div class="bubble"><strong>Sam</strong>The classpath points to out. The fully qualified class name tells the launcher which class inside it to load.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p6"><div class="page-heading"><h1 id="p6" tabindex="-1">Hello, GeoSurvey!</h1><span class="time">2:10 PM</span></div><div class="panels">
-<section class="panel blue code-panel">
-<div class="actors">👨‍💻 ⌨️</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -cp out com.gisjava.bootstrap.GeoSurveyBootstrap</pre></div>
-<div class="bubble"><strong>Alex</strong>Classpath root, then the package-qualified class name. Please work...</div>
-</section>
-<section class="panel green code-panel">
-<div class="actors">🎉 💻 ✅</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">GeoSurvey Operations Platform is ready.</span></pre></div>
-<div class="bubble"><strong>Alex</strong>YES! One whole line of output!</div>
-</section>
-<section class="panel purple">
-<div class="actors">🧔 ☕</div>
-<div class="bubble"><strong>Sam</strong>Look inside out/com/gisjava/bootstrap. That .class file contains bytecode. The JVM loads and executes it.</div>
-<div class="bubble reply"><strong>Alex</strong>So the source is .java, javac creates .class bytecode, and the JVM runs it through the Java launcher.</div>
-</section>
-<section class="panel gold">
-<div class="actors">👨‍💻 🥳</div>
-<div class="bubble"><strong>Alex</strong>I&#x27;m a professional software engineer now.</div>
-<div class="bubble reply"><strong>Sam</strong>You&#x27;re a professional software engineer who just printed one sentence. It&#x27;s a start.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p7"><div class="page-heading"><h1 id="p7" tabindex="-1">The handoff.</h1><span class="time">4:30 PM</span></div><div class="panels">
-<section class="panel blue code-panel">
-<div class="scene"><span class="scene-label">Ticket update</span></div>
-<div class="actors">👨‍💻 📝</div>
-<div class="bubble"><strong>Alex</strong>I&#x27;ll record the JDK version, the compile command, the launch command and the startup output. Then anyone can repeat the check.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Text</span><span class="code-file">GEO-I-001 · Local setup note</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Text code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>JDK target: 21
-Compilation: successful
-Launch: package-qualified class name
-Expected: GeoSurvey Operations Platform is ready.</pre></div>
-</section>
-<section class="panel purple">
-<div class="actors">🧔 👀</div>
-<div class="bubble"><strong>Sam</strong>Nice. Keep generated out/ files out of Git. Only the source and useful documentation belong in the change.</div>
-</section>
-<section class="panel blue code-panel">
-<div class="actors">👨‍💻 🔀</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal · review local changes</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git status --short
-git diff --stat</pre></div>
-<div class="bubble"><strong>Alex</strong>I&#x27;ll review the files with you before committing anything.</div>
-</section>
-<section class="panel green">
-<div class="actors">👩‍💼 ✅</div>
-<div class="bubble"><strong>Maya</strong>First-day setup verified in our development exercise. Tomorrow we&#x27;ll look at project structure and a tiny survey-project feature.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p8"><div class="page-heading"><h1 id="p8" tabindex="-1">One question before home.</h1><span class="time">5:15 PM</span></div><div class="panels">
-<section class="panel purple">
-<div class="actors">🧔 🧑‍💻</div>
-<div class="bubble"><strong>Sam</strong>Quick check. Imagine an interviewer asks, &#x27;What is the difference between JDK, JRE and JVM?&#x27;</div>
+<article class="comic-page" aria-labelledby="p2"><div class="page-heading"><h1 id="p2" tabindex="-1">Your first Jira ticket.</h1><span class="time">9:20 AM</span></div><div class="panels">
+<section class="panel blue">
+<div class="ticket"><b>JIRA · GEO-I-001</b><br><strong>Local developer setup</strong><ul><li>Verify approved Java 21 JDK and Git tools.</li><li>Configure Windows environment and IntelliJ project SDK.</li><li>Create and compile a tiny bootstrap.</li><li>Run it, document the result, and save the local baseline.</li></ul></div>
+<div class="bubble"><strong>Maya</strong>This is a fresh training sandbox, not production. Use the approved software and synthetic data.</div>
 </section>
 <section class="panel gold">
 <div class="actors">👨‍💻 💭</div>
-<div class="bubble"><strong>Alex</strong>Today I needed javac to compile my source into bytecode, so I needed the JDK. The runtime supplies what&#x27;s needed to run Java programs, including the JVM. The JVM loads and executes the bytecode.</div>
+<div class="bubble"><strong>Alex</strong>I thought I&#x27;d make a REST API on day one.</div>
+<div class="bubble reply"><strong>Sam</strong>You can&#x27;t debug an API if your compiler doesn&#x27;t work.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p3"><div class="page-heading"><h1 id="p3" tabindex="-1">First, inspect the machine.</h1><span class="time">9:35 AM</span></div><div class="panels">
+<section class="panel purple">
+<div class="actors">🧔 💻</div>
+<div class="bubble"><strong>Sam</strong>Open Windows Start. Search PowerShell and launch it as your normal account. No administrator shell needed for our user-level setup.</div>
+</section>
+<section class="panel blue code-panel wide">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Windows PowerShell</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -version
+javac -version
+where.exe java
+where.exe javac
+$env:JAVA_HOME
+git --version</pre></div>
+<div class="bubble"><strong>Alex</strong>I&#x27;ll check both the versions and the actual executable paths.</div>
+</section>
+<section class="panel pink code-panel wide">
+<div class="actors actor-pair">👨‍💻 💥 <span class="sfx">UH OH!</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Sample current machine</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>openjdk version &quot;17.0.x&quot;
+<span class="err">The term &#x27;javac&#x27; is not recognized...</span>
+C:\Tools\LegacyJRE\bin\java.exe
+<span class="err">INFO: Could not find files for the given pattern(s).</span>
+
+</pre></div>
+<div class="bubble"><strong>Alex</strong>Java launches from an old runtime, but there&#x27;s no compiler on PATH. JAVA_HOME was empty.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p4"><div class="page-heading"><h1 id="p4" tabindex="-1">JDK, not just Java.</h1><span class="time">9:45 AM</span></div><div class="panels">
+<section class="panel purple">
+<div class="actors">🧔 ☕</div>
+<div class="bubble"><strong>Sam</strong>The JDK includes the compiler and runtime. The JVM executes bytecode. That old runtime was enough to run an application, but not for our development work.</div>
+</section>
+<section class="panel gold">
+<div class="actors">👨‍💻 🤔</div>
+<div class="bubble"><strong>Alex</strong>I&#x27;ll get the approved Java 21 JDK instead of deleting the old runtime.</div>
+</section>
+<section class="panel blue wide">
+<div class="ui-screen"><strong>Approved software catalog · simulated choices</strong><ol><li>Open the company software catalog (or the official vendor download page if authorized).</li><li>Choose Eclipse Temurin, version 21, package type JDK.</li><li>Pick Windows and your machine architecture (x64 in this example).</li><li>Download the ZIP archive; do not choose the JRE.</li></ol></div>
+<div class="bubble"><strong>Sam</strong>Use the version IT approved. Architecture matters: check Settings → System → About → System type if unsure.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p5"><div class="page-heading"><h1 id="p5" tabindex="-1">Download and verify.</h1><span class="time">10:00 AM</span></div><div class="panels">
+<section class="panel blue">
+<div class="actors">👨‍💻 📦</div>
+<div class="bubble"><strong>Alex</strong>I&#x27;ve downloaded the approved JDK archive. In File Explorer I show file extensions and rename the downloaded ZIP to temurin21.zip in Downloads.</div>
+<div class="ui-screen"><strong>File Explorer</strong><ol><li>Downloads</li><li>View → Show → File name extensions (if needed)</li><li>Rename the actual downloaded archive to temurin21.zip</li></ol></div>
+</section>
+<section class="panel cream code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Check downloaded archive</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>$zip = Join-Path $HOME &#x27;Downloads\temurin21.zip&#x27;
+Test-Path $zip
+Get-FileHash -Algorithm SHA256 $zip</pre></div>
+<div class="bubble"><strong>Sam</strong>Compare the displayed SHA-256 against the checksum supplied by the approved source. Stop if they differ. We&#x27;re not inventing a hash.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p6"><div class="page-heading"><h1 id="p6" tabindex="-1">Extract the actual JDK.</h1><span class="time">10:10 AM</span></div><div class="panels">
+<section class="panel blue code-panel wide">
+<div class="actors">👨‍💻 🔧</div>
+<div class="bubble"><strong>Alex</strong>I&#x27;ll use a directory inside my profile. That avoids changing shared system files.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Extract into an empty folder</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>$jdkParent = Join-Path $HOME &#x27;dev\jdks&#x27;
+New-Item -ItemType Directory -Force $jdkParent
+$stage = Join-Path $jdkParent &#x27;temurin21-extract&#x27;
+if (Test-Path $stage) { throw &#x27;Extraction folder already exists&#x27; }
+Expand-Archive -LiteralPath $zip -DestinationPath $stage
+Get-ChildItem -Path $stage -Directory</pre></div>
+</section>
+<section class="panel green code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Example extracted version folder</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>Directory: C:\Users\Alex\dev\jdks\temurin21-extract
+jdk-21.0.x+build</pre></div>
+<div class="bubble"><strong>Sam</strong>The exact version directory varies. JAVA_HOME must point at the real folder containing bin, not the ZIP or its parent.</div>
+</section>
+<section class="panel purple">
+<div class="actors">🧔 📁</div>
+<div class="bubble"><strong>Alex</strong>I&#x27;ll identify that folder automatically, then move it to a stable jdk-21 path. The version still comes from the actual JDK.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p7"><div class="page-heading"><h1 id="p7" tabindex="-1">Find bin and javac.</h1><span class="time">10:15 AM</span></div><div class="panels">
+<section class="panel blue code-panel wide">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Locate and name the JDK root</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>$roots = @(Get-ChildItem $stage -Directory |
+    Where-Object {
+        Test-Path (Join-Path $_.FullName &#x27;bin\javac.exe&#x27;)
+    })
+if ($roots.Count -ne 1) { throw &#x27;Expected exactly one JDK root&#x27; }
+$jdk = Join-Path $jdkParent &#x27;jdk-21&#x27;
+if (Test-Path $jdk) { throw &#x27;jdk-21 already exists&#x27; }
+Move-Item -LiteralPath $roots[0].FullName -Destination $jdk
+Test-Path &quot;$jdk\bin\java.exe&quot;
+Test-Path &quot;$jdk\bin\javac.exe&quot;</pre></div>
+</section>
+<section class="panel green code-panel">
+<div class="actors">💻 ✅</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected checks</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>True
+True</pre></div>
+<div class="bubble"><strong>Alex</strong>Both executables exist! My JDK root is C:\Users\Alex\dev\jdks\jdk-21.</div>
+</section>
+<section class="panel purple">
+<div class="actors">🧔 🔍</div>
+<div class="bubble"><strong>Sam</strong>Good. If either check fails, stop and inspect the extracted archive before continuing. Do not change environment variables to a nonexistent path.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p8"><div class="page-heading"><h1 id="p8" tabindex="-1">Try it in this shell.</h1><span class="time">10:25 AM</span></div><div class="panels">
+<section class="panel blue code-panel wide">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Temporary process configuration</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>$env:JAVA_HOME = $jdk
+$env:Path = &quot;$env:JAVA_HOME\bin;$env:Path&quot;
+$env:JAVA_HOME
+Get-Command java,javac | Select-Object Name,Source
+java -version
+javac -version</pre></div>
+<div class="bubble"><strong>Alex</strong>I prepended the new bin so PowerShell finds it first. I didn&#x27;t replace the old PATH; I kept all its existing entries.</div>
+</section>
+<section class="panel green code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>C:\Users\Alex\dev\jdks\jdk-21
+java.exe   C:\Users\Alex\dev\jdks\jdk-21\bin\java.exe
+javac.exe  C:\Users\Alex\dev\jdks\jdk-21\bin\javac.exe
+openjdk version &quot;21.0.x&quot;
+javac 21.0.x</pre></div>
+<div class="bubble"><strong>Alex</strong>It works in this window!</div>
+</section>
+<section class="panel pink">
+<div class="actors">🧔 ✋</div>
+<div class="bubble"><strong>Sam</strong>Hold on. That&#x27;s process scope. Close this window and the temporary change disappears. We need to persist the settings.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p9"><div class="page-heading"><h1 id="p9" tabindex="-1">Save JAVA_HOME properly.</h1><span class="time">10:35 AM</span></div><div class="panels">
+<section class="panel purple">
+<div class="actors">🧔 🛠️</div>
+<div class="bubble"><strong>Sam</strong>Open Start and search &#x27;Edit environment variables for your account&#x27;. Alternatively use Win+R → SystemPropertiesAdvanced.exe → Environment Variables.</div>
 </section>
 <section class="panel blue">
-<div class="actors">🧔 🤔</div>
-<div class="bubble"><strong>Sam</strong>And why did java fail even though compilation succeeded?</div>
-<div class="bubble reply"><strong>Alex</strong>I used the unqualified class name. Once I supplied the package-qualified name and the correct classpath root, it launched.</div>
+<div class="ui-screen"><strong>Environment Variables → User variables</strong><ol><li>Look for JAVA_HOME.</li><li>If it is absent, choose New; if present, choose Edit.</li><li>Variable name: JAVA_HOME</li><li>Variable value: C:\Users\Alex\dev\jdks\jdk-21</li><li>Use your actual JDK root. Click OK.</li></ol></div>
+<div class="bubble"><strong>Alex</strong>JAVA_HOME is the JDK directory itself. Not its bin subdirectory.</div>
 </section>
-<section class="panel green">
-<div class="actors">👨‍💻 🌇</div>
-<div class="bubble"><strong>Alex · thinking</strong>This morning I didn&#x27;t even know where the Java team sat. Now I understand how my first class starts.</div>
+<section class="panel gold wide">
+<div class="actors">👨‍💻 💡</div>
+<div class="bubble"><strong>Sam</strong>Correct. We are editing your own account, not a shared machine setting. If company policy locks it, ask IT.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p10"><div class="page-heading"><h1 id="p10" tabindex="-1">Add bin to the PATH.</h1><span class="time">10:40 AM</span></div><div class="panels">
+<section class="panel blue wide">
+<div class="ui-screen"><strong>Environment Variables → User variables</strong><ol><li>Select Path; click Edit.</li><li>Click New and add %JAVA_HOME%\bin (or the actual absolute JDK bin path).</li><li>Move that entry above any conflicting older Java entry in the user list.</li><li>Keep the other existing PATH entries.</li><li>Click OK in every open dialog.</li></ol></div>
+<div class="bubble"><strong>Alex</strong>I&#x27;m adding a path entry, not wiping the whole PATH.</div>
+</section>
+<section class="panel purple">
+<div class="actors">🧔 ☕</div>
+<div class="bubble"><strong>Sam</strong>PATH tells Windows where to look for executables; JAVA_HOME tells tools where the JDK lives. They are different.</div>
+</section>
+<section class="panel pink">
+<div class="actors">👨‍💻 ⚠️</div>
+<div class="bubble"><strong>Sam</strong>If an older Java is still ahead of yours in the system PATH, don&#x27;t delete company entries. Ask IT to fix precedence. You can use the temporary prepend in your current shell meanwhile.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p11"><div class="page-heading"><h1 id="p11" tabindex="-1">New window. Real check.</h1><span class="time">10:50 AM</span></div><div class="panels">
+<section class="panel blue code-panel wide">
+<div class="actors">👨‍💻 🖥️</div>
+<div class="bubble"><strong>Alex</strong>I close the old PowerShell and any IDE windows. Then I open PowerShell from Start again.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Verify persistent settings</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>$env:JAVA_HOME
+where.exe java
+where.exe javac
+Get-Command java,javac | Select-Object Name,Source
+java -version
+javac -version</pre></div>
+</section>
+<section class="panel green code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected first resolved paths</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>C:\Users\Alex\dev\jdks\jdk-21
+C:\Users\Alex\dev\jdks\jdk-21\bin\java.exe
+C:\Users\Alex\dev\jdks\jdk-21\bin\javac.exe
+openjdk version &quot;21.0.x&quot;
+javac 21.0.x</pre></div>
+<div class="bubble"><strong>Alex</strong>The new shell has the correct JDK. The first paths and versions agree.</div>
+</section>
+<section class="panel purple code-panel">
+<div class="actors">🧔 ✅</div>
+<div class="bubble"><strong>Sam</strong>If the old path is first, resolve the conflict before relying on the bare java command. You can check the approved executable directly:</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Direct check</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>&amp; &quot;$env:JAVA_HOME\bin\java.exe&quot; -version
+&amp; &quot;$env:JAVA_HOME\bin\javac.exe&quot; -version</pre></div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p12"><div class="page-heading"><h1 id="p12" tabindex="-1">Git and the IDE.</h1><span class="time">11:00 AM</span></div><div class="panels">
+<section class="panel gold code-panel">
+<div class="actors">👨‍💻 📦</div>
+<div class="bubble"><strong>Alex</strong>The compiler works. Next, Git and IntelliJ.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Verify Git</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git --version</pre></div>
+</section>
+<section class="panel purple">
+<div class="ui-screen"><strong>If either tool is missing</strong><ol><li>Open the approved company software catalog.</li><li>Search for Git for Windows; install the approved version if absent.</li><li>Search for IntelliJ IDEA; install the approved version if absent.</li><li>Restart PowerShell and repeat git --version.</li></ol></div>
+<div class="bubble"><strong>Sam</strong>In this fictional lab they&#x27;re approved tools. Don&#x27;t invent a company installer or bypass IT policies.</div>
+</section>
+<section class="panel green wide">
+<div class="actors">💻 ☕</div>
+<div class="bubble"><strong>Alex</strong>Git reports its version, IntelliJ opens, and I&#x27;m ready to create the project.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p13"><div class="page-heading"><h1 id="p13" tabindex="-1">Create our sandbox.</h1><span class="time">11:15 AM</span></div><div class="panels">
+<section class="panel blue code-panel wide">
+<div class="actors">👨‍💻 🗂️</div>
+<div class="bubble"><strong>Sam</strong>Today we&#x27;re making a new learning repository from scratch. No production Git URL, no private source.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Create the workspace</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>$project = Join-Path $HOME &#x27;dev\GeoSurvey&#x27;
+if (Test-Path $project) { throw &#x27;Choose an empty project path&#x27; }
+New-Item -ItemType Directory -Path $project
+Set-Location $project
+git init -b main
+New-Item -ItemType Directory -Force &#x27;src\main\java&#x27;
+New-Item -ItemType Directory -Force &#x27;src\test\java&#x27;
+Get-Location</pre></div>
+</section>
+<section class="panel green code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">The training project root</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>C:\Users\Alex\dev\GeoSurvey</pre></div>
+<div class="bubble"><strong>Alex</strong>This is the path I&#x27;ll open in IntelliJ. src/main/java is where we put application Java source.</div>
+</section>
+<section class="panel purple">
+<div class="actors">🧔 🧭</div>
+<div class="bubble"><strong>Sam</strong>Tomorrow we&#x27;ll explore that layout in detail. Today just create the smallest working baseline.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p14"><div class="page-heading"><h1 id="p14" tabindex="-1">The build descriptor.</h1><span class="time">11:30 AM</span></div><div class="panels">
+<section class="panel blue code-panel">
+<div class="actors">👨‍💻 ⌨️</div>
+<div class="bubble"><strong>Sam</strong>First create pom.xml at the project root. Maven uses it to know what project this is and how to compile it.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Create and open the file</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>New-Item -ItemType File -Path pom.xml
+notepad pom.xml</pre></div>
+<div class="bubble"><strong>Alex</strong>Notepad opens the exact existing .xml file, so I won&#x27;t accidentally save pom.xml.txt.</div>
+</section>
+<section class="panel cream code-panel wide">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">XML</span><span class="code-file">pom.xml · complete file</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy XML code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    &lt;groupId&gt;com.gisjava&lt;/groupId&gt;
+    &lt;artifactId&gt;geosurvey&lt;/artifactId&gt;
+    &lt;version&gt;0.1.0-SNAPSHOT&lt;/version&gt;
+    &lt;properties&gt;
+        &lt;maven.compiler.release&gt;21&lt;/maven.compiler.release&gt;
+        &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+    &lt;/properties&gt;
+    &lt;build&gt;
+        &lt;plugins&gt;
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+                &lt;artifactId&gt;maven-compiler-plugin&lt;/artifactId&gt;
+                &lt;version&gt;3.13.0&lt;/version&gt;
+            &lt;/plugin&gt;
+        &lt;/plugins&gt;
+    &lt;/build&gt;
+&lt;/project&gt;</pre></div>
+<div class="bubble"><strong>Alex</strong>I&#x27;ll paste this entire XML, save Ctrl+S, and close Notepad.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p15"><div class="page-heading"><h1 id="p15" tabindex="-1">Don&#x27;t track generated files.</h1><span class="time">11:40 AM</span></div><div class="panels">
+<section class="panel blue code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Create the ignore file</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>New-Item -ItemType File -Path .gitignore
+notepad .gitignore</pre></div>
+<div class="bubble"><strong>Sam</strong>Paste the following lines, save, and close it.</div>
+</section>
+<section class="panel cream code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Text</span><span class="code-file">.gitignore · complete file</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Text code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>out/
+target/
+.idea/
+*.iml</pre></div>
+<div class="bubble"><strong>Alex</strong>out and target are generated; .idea and .iml are local IDE metadata in our training repo.</div>
+</section>
+<section class="panel green code-panel wide">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Check filenames</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>Get-ChildItem -Force -Name</pre></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected root entries</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>.git
+.gitignore
+pom.xml
+src</pre></div>
+<div class="bubble"><strong>Alex</strong>Both configuration files really exist. No invisible .txt extension.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p16"><div class="page-heading"><h1 id="p16" tabindex="-1">Open it in IntelliJ.</h1><span class="time">1:00 PM</span></div><div class="panels">
+<section class="panel gold">
+<div class="actors">👨‍💻 🍱 💻</div>
+<div class="bubble"><strong>Alex</strong>Lunch is over. Time to make the IDE see the same Java as PowerShell.</div>
+</section>
+<section class="panel blue">
+<div class="ui-screen"><strong>IntelliJ welcome screen</strong><ol><li>Click Open.</li><li>Browse to C:\Users\Alex\dev\GeoSurvey.</li><li>Select the project root and Open.</li><li>Trust only your own approved training directory.</li><li>If IntelliJ prompts to load the Maven project, choose Load Maven Project.</li></ol></div>
+<div class="bubble"><strong>Sam</strong>The project has pom.xml. IntelliJ can import the Maven model from it.</div>
+</section>
+<section class="panel purple wide">
+<div class="actors">🧔 🔍</div>
+<div class="bubble"><strong>Sam</strong>If Maven import is waiting on approved dependency downloads, let it finish. If a proxy blocks access, ask IT. Don&#x27;t disable security checks.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p17"><div class="page-heading"><h1 id="p17" tabindex="-1">Set the Project SDK.</h1><span class="time">1:15 PM</span></div><div class="panels">
+<section class="panel blue wide">
+<div class="ui-screen"><strong>IntelliJ → File → Project Structure</strong><ol><li>Open File → Project Structure.</li><li>Under Project Settings, select Project.</li><li>For SDK, select the detected Java 21 JDK if it is the approved path.</li><li>Otherwise select Add JDK from disk.</li><li>Browse to C:\Users\Alex\dev\jdks\jdk-21 (the root, not bin).</li><li>Set language level to SDK default / 21, then Apply.</li></ol></div>
+<div class="bubble"><strong>Alex</strong>I selected the same directory as JAVA_HOME.</div>
+</section>
+<section class="panel gold">
+<div class="actors">👨‍💻 🤔</div>
+<div class="bubble"><strong>Alex</strong>Why do this if PowerShell already works?</div>
+</section>
+<section class="panel purple">
+<div class="actors">🧔 💡</div>
+<div class="bubble"><strong>Sam</strong>IntelliJ has its own project SDK selection. A terminal PATH change does not guarantee the IDE builds with that JDK.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p18"><div class="page-heading"><h1 id="p18" tabindex="-1">Check module and sources.</h1><span class="time">1:25 PM</span></div><div class="panels">
+<section class="panel blue">
+<div class="ui-screen"><strong>Project Structure → Modules</strong><ol><li>Select our GeoSurvey module.</li><li>Open Dependencies.</li><li>Set Module SDK to Project SDK (Java 21).</li><li>Apply and close Project Structure.</li></ol></div>
+<div class="bubble"><strong>Alex</strong>The module now inherits the project JDK.</div>
+</section>
+<section class="panel cream">
+<div class="ui-screen"><strong>Project tool window</strong><ol><li>Open View → Tool Windows → Project.</li><li>Expand src → main → java.</li><li>For a Maven-imported project, java should be marked as a source directory.</li><li>If it is not, reload the Maven model first; in a manual non-Maven module, right-click java → Mark Directory As → Sources Root.</li></ol></div>
+<div class="bubble"><strong>Sam</strong>Mark the java directory, not the package folder, as the source root.</div>
+</section>
+<section class="panel green wide">
+<div class="actors">👨‍💻 ✅</div>
+<div class="bubble"><strong>Alex</strong>No more red SDK warning. We&#x27;re in the right project and the correct source root.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p19"><div class="page-heading"><h1 id="p19" tabindex="-1">Create the first package.</h1><span class="time">1:40 PM</span></div><div class="panels">
+<section class="panel blue">
+<div class="ui-screen"><strong>IntelliJ Project panel</strong><ol><li>Right-click src/main/java.</li><li>Select New → Package.</li><li>Enter com.gisjava.bootstrap.</li><li>Right-click the new package → New → Java Class.</li><li>Enter GeoSurveyBootstrap and choose Class.</li></ol></div>
+<div class="bubble"><strong>Alex</strong>The IDE creates GeoSurveyBootstrap.java inside the package.</div>
+</section>
+<section class="panel cream code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Text</span><span class="code-file">Exact source path</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Text code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java</pre></div>
+<div class="bubble"><strong>Sam</strong>The package statement will match the directory relative to the source root.</div>
+</section>
+<section class="panel gold wide">
+<div class="actors">👨‍💻 🎉</div>
+<div class="bubble"><strong>Alex</strong>My first Java file with a company-style package name.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p20"><div class="page-heading"><h1 id="p20" tabindex="-1">Type the complete class.</h1><span class="time">1:50 PM</span></div><div class="panels">
+<section class="panel blue code-panel wide">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">GeoSurveyBootstrap.java · full source</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.bootstrap;
+
+<span class="kw">public</span> <span class="kw">class</span> GeoSurveyBootstrap {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> main(String[] args) {
+        System.out.println(<span class="str">&quot;GeoSurvey Operations Platform is ready.&quot;</span>);
+    }
+}</pre></div>
+<div class="bubble"><strong>Alex</strong>Replace the generated empty class with this exact code. Save with Ctrl+S.</div>
+</section>
+<section class="panel purple">
+<div class="actors">🧔 🤔</div>
+<div class="bubble"><strong>Sam</strong>The launcher can invoke the conventional static main method without creating a bootstrap object. That&#x27;s our entry point.</div>
+</section>
+<section class="panel gold">
+<div class="actors">👨‍💻 💡</div>
+<div class="bubble"><strong>Alex</strong>System.out.println prints the startup message. No Spring Boot or database yet.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p21"><div class="page-heading"><h1 id="p21" tabindex="-1">Compile outside the IDE.</h1><span class="time">2:10 PM</span></div><div class="panels">
+<section class="panel blue code-panel wide">
+<div class="actors">👨‍💻 ⌨️</div>
+<div class="bubble"><strong>Sam</strong>Open IntelliJ&#x27;s Terminal or a fresh PowerShell. Ensure you are at the project root and both tools resolve to Java 21.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Compile</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>Set-Location (Join-Path $HOME &#x27;dev\GeoSurvey&#x27;)
+java -version
+javac -version
+javac -d out src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java
+$LASTEXITCODE
+Get-ChildItem out -Recurse -Filter *.class</pre></div>
+</section>
+<section class="panel green code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected results</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>0
+out/com/gisjava/bootstrap/GeoSurveyBootstrap.class</pre></div>
+<div class="bubble"><strong>Alex</strong>Exit code zero, and the .class file exists.</div>
+</section>
+<section class="panel purple">
+<div class="actors">🧔 ☕</div>
+<div class="bubble"><strong>Sam</strong>javac compiled the source into bytecode and -d out chose the output root. The package directories were created under it.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p22"><div class="page-heading"><h1 id="p22" tabindex="-1">The disappearing class.</h1><span class="time">2:25 PM</span></div><div class="panels">
+<section class="panel blue code-panel">
+<div class="actors">👨‍💻 💻</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">First launch attempt</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -cp out GeoSurveyBootstrap</pre></div>
+<div class="bubble"><strong>Alex</strong>Now I&#x27;ll just run the class name.</div>
+</section>
+<section class="panel pink code-panel">
+<div class="actors actor-pair">😱 💥 <span class="sfx">CLASS NOT FOUND!</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected error</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="err">Error: Could not find or load main class GeoSurveyBootstrap</span>
+<span class="err">Caused by: java.lang.ClassNotFoundException: GeoSurveyBootstrap</span></pre></div>
+<div class="bubble"><strong>Alex</strong>I compiled it! How can it be missing?</div>
+</section>
+<section class="panel purple wide">
+<div class="actors">🧔 🔍</div>
+<div class="bubble"><strong>Sam</strong>The classpath is out, but the class belongs to com.gisjava.bootstrap. Java needs its binary name, including the package.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p23"><div class="page-heading"><h1 id="p23" tabindex="-1">Hello, GeoSurvey!</h1><span class="time">2:35 PM</span></div><div class="panels">
+<section class="panel blue code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Correct launch</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -cp out com.gisjava.bootstrap.GeoSurveyBootstrap
+$LASTEXITCODE</pre></div>
+<div class="bubble"><strong>Alex</strong>Classpath points to the output root. Fully qualified class name points to the compiled class inside it.</div>
+</section>
+<section class="panel green code-panel">
+<div class="actors actor-pair">💻 🎉 <span class="sfx">IT WORKS!</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">GeoSurvey Operations Platform is ready.</span>
+0</pre></div>
+<div class="bubble"><strong>Alex</strong>One sentence! Zero errors!</div>
+</section>
+<section class="panel gold wide">
+<div class="actors">🧔 😄</div>
+<div class="bubble"><strong>Sam</strong>Now we know it runs outside the IDE. If the IDE breaks later, you&#x27;ll have a way to isolate the problem.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p24"><div class="page-heading"><h1 id="p24" tabindex="-1">Run from IntelliJ as well.</h1><span class="time">2:50 PM</span></div><div class="panels">
+<section class="panel blue">
+<div class="ui-screen"><strong>GeoSurveyBootstrap.java · editor</strong><ol><li>Put the cursor inside main.</li><li>Click the green Run triangle next to main.</li><li>Choose Run &#x27;GeoSurveyBootstrap.main()&#x27;.</li><li>Check the Run tool window at the bottom.</li><li>The expected startup text and exit code 0 should be visible.</li></ol></div>
+<div class="bubble"><strong>Alex</strong>This time IntelliJ compiles and runs the class using the configured project SDK.</div>
+</section>
+<section class="panel green code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative IntelliJ Run console</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">GeoSurvey Operations Platform is ready.</span>
+
+<span class="ok">Process finished with exit code 0</span></pre></div>
+<div class="bubble"><strong>Alex</strong>Both the terminal and IDE agree.</div>
+</section>
+<section class="panel purple wide">
+<div class="actors">🧔 ☕</div>
+<div class="bubble"><strong>Sam</strong>If IntelliJ picks the wrong JVM, open Run → Edit Configurations and make sure the application configuration uses the Java 21 SDK and the correct module/main class.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p25"><div class="page-heading"><h1 id="p25" tabindex="-1">Review and save baseline.</h1><span class="time">4:20 PM</span></div><div class="panels">
+<section class="panel blue code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Review local Git changes</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git status --short --ignored
+git config --get user.name
+git config --get user.email</pre></div>
+<div class="bubble"><strong>Alex</strong>out and IDE artifacts should be ignored. If Git identity is missing, I&#x27;ll configure the approved identity only for this sandbox.</div>
+</section>
+<section class="panel cream code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Example local training identity</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git config --local user.name &quot;Alex&quot;
+git config --local user.email &quot;alex@example.invalid&quot;</pre></div>
+<div class="bubble"><strong>Sam</strong>Use your own authorized identity in real work. The .invalid address is a training placeholder.</div>
+</section>
+<section class="panel blue code-panel wide">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Stage only intended files</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git add .gitignore pom.xml src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java
+git diff --cached --stat
+git diff --cached
+git commit -m &quot;Initialize GeoSurvey Java bootstrap&quot;
+git status --short</pre></div>
+<div class="bubble"><strong>Alex</strong>I reviewed the staged file contents before committing. This is local only; no remote push.</div>
+</section>
+</div></article>
+<article class="comic-page" aria-labelledby="p26"><div class="page-heading"><h1 id="p26" tabindex="-1">A proper first-day handoff.</h1><span class="time">5:10 PM</span></div><div class="panels">
+<section class="panel blue">
+<div class="ticket"><b>JIRA · GEO-I-001</b><br><strong>Verified setup checklist</strong><ul><li>JDK 21 installed; java and javac paths confirmed.</li><li>JAVA_HOME and user PATH survive new shell.</li><li>IntelliJ Project and Module SDK configured.</li><li>Source compiled; correct launch and IDE run checked.</li><li>Baseline reviewed and committed locally in the exercise.</li></ul></div>
+<div class="bubble"><strong>Maya</strong>That&#x27;s an actionable handoff. Tomorrow someone else can reproduce it.</div>
+</section>
+<section class="panel purple">
+<div class="actors">🧔 🤔</div>
+<div class="bubble"><strong>Sam</strong>If an interviewer asks how you debugged a missing compiler and class-not-found error, explain the executable paths, the SDK, and the classpath fix.</div>
+</section>
+<section class="panel green wide">
+<div class="actors">👨‍💻 😎 🌇</div>
+<div class="bubble"><strong>Alex</strong>I didn&#x27;t just say I configured Java. I know where it is, how to set it up and how to prove it works.</div>
 <div class="narration">End of Internship · Day 001. Tomorrow: the project folder that looked like a maze.</div>
-<a class="end-link" href="../index.html">← Return to the journey</a>
+<a class="end-link" href="https://github.com/sabareeshrao/Java-Comic-/blob/main/internship/day-002.html">Next episode: Day 002 →</a>
 </section>
 </div></article>
 <noscript><p>JavaScript is disabled, so all pages are displayed above.</p></noscript>
-<nav class="navigation" aria-label="Comic navigation">
-  <button type="button" id="prev" class="navbtn" disabled>← Previous</button>
-  <span class="pagenum" id="pagenum" aria-live="polite">1 / 8</span>
-  <button type="button" id="next" class="navbtn next">Next →</button>
-</nav>
-</div>
-<footer>Fictional workplace simulation · Modern Java 21 learning environment · Demonstration commands and illustrative output. Use Previous / Next or keyboard arrows.</footer>
-</main>
-<script>
+<nav class="navigation" aria-label="Comic navigation"><button type="button" id="prev" class="navbtn" disabled>← Previous</button><span class="pagenum" id="pagenum" aria-live="polite">1 / 26</span><button type="button" id="next" class="navbtn next">Next →</button></nav></div>
+<footer>Fictional training simulation · Windows PowerShell + IntelliJ IDEA + Java 21 · Sample paths and output; adapt to your approved environment.</footer><div class="source-links"><a href="https://adoptium.net/installation/archives">Official JDK archive installation</a> · <a href="https://www.jetbrains.com/help/idea/sdk.html">IntelliJ SDK configuration</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables">PowerShell environment variables</a></div>
+</main><script>
 (() => {
   const pages = [...document.querySelectorAll('.comic-page')];
   const prev = document.getElementById('prev');
@@ -361,6 +645,4 @@ git diff --stat</pre></div>
     });
   });
 })();
-</script>
-</body>
-</html>
+</script></body></html>
