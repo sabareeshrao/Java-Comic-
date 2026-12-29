@@ -6,20 +6,21 @@ A fictional, interactive, 5.5-year workplace comic following Alex from Java inte
 
 - [Journey index](index.html) — open the HTML in a browser (GitHub's file view displays source).
 - [Internship Day 001: First Day, First Build](internship/day-001.html) — 8 pages.
+- [Internship Day 002: The Project Folder That Looked Like a Maze](internship/day-002.html) — 8 pages.
 
 ## Progress
 
 | Stage | Published | Planned |
 |---|---:|---:|
-| Internship | 1 | 183 |
+| Internship | 2 | 183 |
 | Year 1 | 0 | 365 |
 | Year 2 | 0 | 365 |
 | Year 3 | 0 | 365 |
 | Year 4 | 0 | 365 |
 | Year 5 | 0 | 365 |
-| **Total** | **1** | **2,008** |
+| **Total** | **2** | **2,008** |
 
-**Next episode:** Internship Day 002 — the project folder that looked like a maze.
+**Next episode:** Internship Day 003 — the empty project code.
 
 ## Continuity
 
@@ -29,6 +30,7 @@ A fictional, interactive, 5.5-year workplace comic following Alex from Java inte
 - Priya: QA engineer; to appear in later episodes.
 - GeoSurvey tracks customer survey projects, datasets, processing, validation, QA and delivery. GIS specialists own the mapping expertise; the Java team builds software.
 - Day 001 established a Java 21 learning environment, first bootstrap class, compiler/runtime distinction, classpath and package-qualified launch, and a verified-setup handoff within the fictional story.
+- Day 002 introduced the Maven-style project layout, the com.gisjava.domain package and SurveyProject class (private final code and name, constructor, summary method), a missing-import compilation error, and successful console output for SUR-001. Day 003 should build on that same class by addressing blank project codes.
 - Use the existing GIS-Java curriculum as a technical reference, not a rigid textbook sequence; extend the story with full-stack web development as Alex grows.
 - Keep the same original cream comic-paper surface, dotted background, black panel outlines, bold comic headings, colorful panels, white speech bubbles, large emoji characters, syntax-highlighted copiable code, and yellow Previous/Next controls.
 - All stories are fictional. Commands and output within the story are illustrative and do not assert actual employer activity. Use synthetic data and avoid private company information.
