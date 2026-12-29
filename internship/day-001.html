@@ -6,128 +6,93 @@
 <title>Java Chronicles — Internship Day 001: First Day, First Build</title>
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#080808;--surface:#1c1c1c;--text:#f2f2f2;--muted:#a7a7a7;
-  --yellow:#ffe6a7;--pink:#ffd6d6;--blue:#dbeafe;--purple:#e9d5ff;
-  --green:#d1fae5;--ink:#151515;
-  font-family:Roboto,Arial,Helvetica,sans-serif;
-  color:var(--text);background:var(--bg);
+  --ink:#21212b;--paper:#fffaf0;--yellow:#ffdc55;--red:#ff6668;--mint:#cfe8bc;--sky:#badafb;--purple:#d9c6fc;--shadow:4px 5px 0 var(--ink);
+  font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#eee7db;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);min-height:100vh}
+body{margin:0;background:radial-gradient(#c6baad 0.8px,transparent 0.8px) 0 0/14px 14px;min-height:100vh}
 button{font:inherit}
-.wrap{width:min(100% - 32px,760px);margin:28px auto 36px}
-.masthead{padding:0 2px 17px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.brand{padding:0}
-.logo{display:none}
-.brand-text{font-weight:700;font-size:clamp(23px,4.8vw,29px);line-height:1.25;color:#f4f4f4;letter-spacing:-.35px}
-.brand-text em{font-style:normal;font-weight:700}
-.issue{color:#bcbcbc;font-size:11px;line-height:1.4;text-align:right;white-space:nowrap;padding-top:3px}
-.book{background:var(--surface);border-radius:19px;padding:18px 16px 20px;border:1px solid #343434}
-.episode{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 13px;flex-wrap:wrap}
-.episode-name{font-size:16px;font-style:italic;color:#e3e3e3;line-height:1.4}
-.counter{color:#b1b1b1;font-size:12px;white-space:nowrap}
-.progress{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:18px}
-.progress button{height:4px;padding:0;border:0;border-radius:4px;background:#444;cursor:pointer}
-.progress button.done{background:#828282}
-.progress button.current{background:#f1f1f1}
-.progress button:focus-visible,.navbtn:focus-visible,.copy:focus-visible{outline:2px solid #91caff;outline-offset:4px}
+.wrap{width:min(100% - 32px,970px);margin:24px auto 40px}
+.masthead{background:var(--ink);color:white;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:3px solid var(--ink);border-radius:12px 12px 0 0}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:var(--yellow);color:var(--ink);width:48px;height:48px;display:grid;place-items:center;font-size:27px;border-radius:8px;transform:rotate(-5deg);flex-shrink:0}
+.brand-text{font-size:clamp(22px,4vw,34px);font-weight:1000;letter-spacing:-1.5px;line-height:1}
+.brand-text em{color:var(--yellow);font-style:normal}
+.issue{font-weight:800;font-size:12px;letter-spacing:.1em;border:1px solid #777;padding:8px 10px;border-radius:5px;text-align:center}
+.book{background:var(--paper);border:3px solid var(--ink);border-top:0;padding:clamp(13px,3.2vw,30px);box-shadow:6px 8px 0 #302f2b}
+.episode{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.episode-name{font-weight:800;font-size:12px;letter-spacing:.055em;text-transform:uppercase}
+.counter{font-weight:800;font-size:12px;color:#555}
+.progress{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:24px}
+.progress button{height:10px;border:1.5px solid var(--ink);border-radius:3px;background:#e4dbcd;padding:0;cursor:pointer}
+.progress button.done{background:var(--yellow)}
+.progress button.current{background:var(--ink)}
+.progress button:focus-visible{outline:3px solid #2171dc;outline-offset:3px}
 .comic-page[hidden]{display:none}
-.page-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 13px}
-h1{font-weight:700;font-size:clamp(23px,5.2vw,27px);line-height:1.25;letter-spacing:-.2px;margin:0;color:#f4f4f4}
-.time{color:#afafaf;font-size:13px;white-space:nowrap}
-.panels{display:flex;flex-direction:column;gap:13px}
-.panel{border:0;border-radius:10px;padding:15px 14px;display:flex;flex-direction:column;gap:13px;overflow:hidden;color:var(--ink);line-height:1.55}
-.gold{background:var(--yellow)}
-.blue{background:var(--blue)}
-.green{background:var(--green)}
-.pink{background:var(--pink)}
-.purple{background:var(--purple)}
-.cream{background:#ffedcf}
-.teal{background:#d1fae5}
-.scene{display:flex;align-items:center;gap:8px}
-.scene-label{font-size:14px;line-height:1.4;color:#5c5547;font-weight:400}
-.actors,.actor-pair{
-  display:flex;align-items:center;justify-content:center;gap:13px;
-  font-size:36px;min-height:54px;line-height:1.4;text-align:center;
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 17px}
+h1{font-family:Impact,"Arial Black",Arial,sans-serif;font-weight:1000;font-size:clamp(32px,5.3vw,55px);line-height:.99;letter-spacing:-.9px;margin:0;text-transform:uppercase;text-shadow:2px 2px 0 var(--yellow)}
+.time{padding:7px 10px;background:var(--yellow);font-size:12px;white-space:nowrap;font-weight:900;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);transform:rotate(2deg)}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.panel{position:relative;isolation:isolate;overflow:hidden;min-height:210px;border:3px solid var(--ink);padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:3px 3px 0 var(--ink)}
+.panel:before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(33,33,43,.15) .8px,transparent .8px) 0 0/7px 7px;mask-image:linear-gradient(130deg,#000,transparent 75%);z-index:-1;pointer-events:none}
+.panel.wide{grid-column:1/-1;min-height:180px}
+.gold{background:#ffe7a0}.blue{background:var(--sky)}.green{background:var(--mint)}.pink{background:#ffbdbd}.purple{background:var(--purple)}.cream{background:#f3e5cd}.teal{background:#a6e4d9}
+.scene{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink)}
+.scene-label{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;background:var(--paper);padding:5px 7px;border:1.5px solid var(--ink)}
+.actors{font-size:clamp(46px,9vw,75px);display:flex;justify-content:center;gap:12px;align-items:center;min-height:85px;line-height:1.2;filter:drop-shadow(2px 3px 0 #2222)}
+.actor-pair{justify-content:space-evenly}
+.fx{font-family:Impact,"Arial Black",Arial,sans-serif;font-size:clamp(23px,4.5vw,40px);font-weight:1000;font-style:italic;text-transform:uppercase;line-height:.95;transform:rotate(-8deg);color:#201e25;text-shadow:-1px -1px 0 white,2px 2px 0 white;max-width:60%;text-align:center}
+.bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px 18px 18px 4px;padding:12px 14px;line-height:1.42;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
+.bubble strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.bubble.right{border-radius:18px 18px 4px 18px;margin-left:10%}
+.bubble.reply{margin-left:8%;background:#fffdf2}
+.narration{font-family:Georgia,serif;font-weight:bold;font-style:italic;line-height:1.4;font-size:14px;border:2px solid var(--ink);background:#fff6d4;padding:8px 10px;transform:rotate(-.5deg);align-self:flex-start}
+.terminal{background:#252b37;color:#f7f2e9;border:2px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:3px 3px 0 #25212b}
+.terminal-top{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px;background:#3b4251;padding:8px 10px;font-weight:700;color:#e0e5ed}
+.dots{color:#ff7474;letter-spacing:2px}
+pre{font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;margin:0;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.kw{color:#ffb4e2}.ann{color:#ffd56a}.str{color:#baf0a5}.comment{color:#a9b6ca}.err{color:#ff9d9d}.ok{color:#b9f3c5}
+.code-panel .actors{min-height:55px;font-size:46px}
+.code-panel.wide .terminal{margin:2px 0}
+.ticket{background:#fffaf0;border:2px solid var(--ink);padding:10px 12px;box-shadow:3px 3px 0 var(--ink);font-size:14px;line-height:1.4}
+.ticket b{font-size:12px;background:var(--blue,#badafb);padding:3px 6px;display:inline-block;margin-bottom:5px}
+.ticket ul{padding-left:18px;margin:5px 0 0}
+.sfx{display:inline-block;background:#ffdc55;border:2px solid var(--ink);font-family:Impact,"Arial Black",Arial,sans-serif;font-weight:1000;font-size:27px;padding:6px 10px;transform:rotate(-4deg);box-shadow:2px 2px 0 var(--ink)}
+.navigation{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:25px;border-top:2px dashed #b5ab99;padding-top:18px}
+.navbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 17px;font-size:15px;font-weight:900;cursor:pointer;border:2px solid var(--ink);background:#fff;border-radius:5px;box-shadow:3px 3px 0 var(--ink);min-height:48px}
+.navbtn.next{background:var(--yellow)}
+.navbtn:disabled{opacity:.36;cursor:not-allowed;box-shadow:none}
+.navbtn:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.navbtn:focus-visible{outline:3px solid #2171dc;outline-offset:4px}
+.pagenum{font-weight:900;font-size:12px;text-align:center}
+footer{margin:18px 0 0;text-align:center;color:#4e4a44;font-size:12px;font-weight:700}
+@media(max-width:620px){
+ .wrap{width:calc(100% - 22px);margin-top:12px}.masthead{padding:13px 11px;gap:6px}.logo{width:36px;height:36px;font-size:21px}.brand{gap:8px}.issue{font-size:10px;padding:6px}.book{padding:14px 12px}.episode-name{font-size:10px}.progress{margin-bottom:20px}.panels{grid-template-columns:1fr;gap:13px}.panel{min-height:unset;padding:12px}.panel.wide{grid-column:auto}.actors{min-height:72px}.page-heading{align-items:flex-start}h1{font-size:34px;max-width:72%}.time{font-size:10px;padding:6px}.bubble{font-size:14px}.navigation{gap:6px}.navbtn{padding:11px 8px;font-size:14px}pre{font-size:12px}.fx{font-size:28px}
 }
-.fx,.sfx{font-size:14px;line-height:1.2;font-weight:700;color:#3d3434;max-width:45%;text-align:center}
-.bubble{
-  background:transparent;margin:0;padding:0;border:0;border-radius:0;
-  color:#151515;line-height:1.55;font-size:18px;font-weight:400;
-  overflow-wrap:anywhere;
-}
-.bubble strong{font-weight:700;display:inline}
-.bubble strong:after{content:": "}
-.bubble.reply{margin-top:-7px}
-.narration{font-size:14px;line-height:1.5;color:#5e563d;font-style:italic}
-.terminal{background:#303030;color:#f0f0f0;border-radius:19px;overflow:hidden;border:0;font-family:inherit}
-.terminal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 7px;color:#d8d8d8;font-size:13px;line-height:1.4;font-weight:500}
-.code-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
-.code-language{font-weight:600;font-size:13px}
-.code-file{color:#b4b4b4;font-size:10px;overflow-wrap:anywhere}
-.dots{display:none}
-.copy{display:grid;place-items:center;flex-shrink:0;min-width:32px;min-height:32px;background:none;color:#f5f5f5;border:0;border-radius:6px;cursor:pointer;padding:4px}
-.copy:hover{background:#444}
-.copy-symbol{display:block;position:relative;width:15px;height:16px;border:1.7px solid currentColor;border-radius:4px;margin-left:-4px;margin-top:4px}
-.copy-symbol:after{content:"";position:absolute;inset:-5px -6px 3px 4px;border-top:1.7px solid currentColor;border-right:1.7px solid currentColor;border-radius:4px;pointer-events:none}
-.copy.copied{color:#b2e6af;font-size:11px;font-weight:600}
-.copy.copied .copy-symbol{display:none}
-pre{
-  margin:0;padding:13px 16px 17px;color:#f4f4f4;
-  font:14px/1.7 "Roboto Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
-  white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;
-}
-.kw{color:#95cbea}.ann{color:#e3c580}.str{color:#d3e8a5}.comment{color:#aaa}.err{color:#ff9c9c}.ok{color:#b4e6b5}.method{color:#e6a0bb}
-.ticket{background:rgba(255,255,255,.4);border-radius:11px;padding:13px 14px;font-size:15px;line-height:1.55}
-.ticket b{display:inline-block;font-size:12px;color:#5b5b5b;margin-bottom:3px}
-.ticket ul{padding-left:20px;margin:6px 0 0}
-.navigation{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:21px;padding-top:16px;border-top:1px solid #393939}
-.navbtn{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;padding:12px 10px;min-height:44px;background:#303030;color:#f2f2f2;border:1px solid #494949;border-radius:12px;cursor:pointer}
-.navbtn.next{background:#f5f5f5;border-color:#f5f5f5;color:#161616}
-.navbtn:disabled{opacity:.35;cursor:not-allowed}
-.navbtn:not(:disabled):active{transform:scale(.98)}
-.pagenum{color:#b8b8b8;font-size:13px;white-space:nowrap}
-footer{margin:19px 3px;color:#9a9a9a;text-align:center;font-size:12px;line-height:1.5}
-@media(max-width:480px){
-  .wrap{width:calc(100% - 36px);margin:18px auto 25px}
-  .masthead{padding-bottom:12px}
-  .book{padding:15px 15px 18px;border-radius:17px}
-  .episode{gap:7px}.episode-name{font-size:15px}
-  .page-heading{gap:6px}.time{font-size:12px}
-  .panel{padding:14px 13px;gap:12px;border-radius:9px}
-  .bubble{font-size:17px;line-height:1.55}
-  .actors,.actor-pair{font-size:34px;min-height:52px}
-  .terminal{border-radius:18px}
-  .terminal-top{padding:13px 15px 6px}
-  pre{font-size:13px;padding:12px 15px 15px}
-  .navigation{gap:6px}
-}
-@media print{
-  :root{color-scheme:light}body{background:white;color:black}
-  .wrap{margin:0;width:100%}.book{background:white;border:0}
-  .masthead,.page-heading,.episode{color:black}.brand-text,.episode-name,h1,.time{color:black}
-  .progress,.navigation,footer,.counter,.copy{display:none}
-  .comic-page[hidden]{display:block}.comic-page{break-before:page}.comic-page:first-of-type{break-before:auto}
-  .panel{break-inside:avoid;print-color-adjust:exact}.terminal{print-color-adjust:exact}
-}
+@media(prefers-reduced-motion:no-preference){.comic-page:not([hidden]){animation:arrive .22s ease-out}@keyframes arrive{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media print{body{background:white}.wrap{width:100%;margin:0}.book{box-shadow:none}.progress,.navigation,footer,.counter{display:none}.comic-page[hidden]{display:block}.comic-page{break-before:page}.comic-page:first-of-type{break-before:auto}.panel{break-inside:avoid}}
 
-.journey-link{color:#bcbcbc;text-decoration:none;font-size:12px;display:inline-block;margin-bottom:12px}
-.journey-link:hover{text-decoration:underline}.journey-link:focus-visible{outline:2px solid #91caff;outline-offset:3px}
-.end-link{display:inline-block;color:#151515;font-weight:700}
-.session-note{color:#a7a7a7;font-size:12px;line-height:1.5}
-@media print{.journey-link{display:none}.session-note{color:#444}}
+.journey-link{display:inline-block;color:var(--ink);font-weight:800;font-size:12px;margin:0 0 10px;text-decoration:none}
+.journey-link:hover{text-decoration:underline}.journey-link:focus-visible,.copy:focus-visible{outline:3px solid #2171dc;outline-offset:3px}
+.end-link{color:var(--ink);font-weight:900;text-decoration:none}.end-link:hover{text-decoration:underline}
+.code-meta{min-width:0;flex:1;overflow-wrap:anywhere}
+.code-language{display:none}.code-file{overflow-wrap:anywhere}
+.copy{color:#e0e5ed;font:inherit;font-size:10px;border:1px solid #778195;background:transparent;border-radius:3px;padding:3px 5px;cursor:pointer;flex-shrink:0;min-height:24px}
+.copy:hover{background:#252b37}.copy-symbol:before{content:"Copy"}.copy.copied{color:#b9f3c5}
+.method{color:#f7f2e9}
+@media(max-width:620px){.brand-text{font-size:clamp(19px,5.5vw,26px)}.issue{white-space:nowrap}.time{flex-shrink:0}}
+@media print{.journey-link,.copy{display:none}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <a class="journey-link" href="../index.html">← All episodes</a>
 <header class="masthead">
-  <div class="brand"><div class="logo" aria-hidden="true">☕</div><div class="brand-text">JAVA CHRONICLES — <em>Internship</em></div></div>
-  <div class="issue">Day 001 / 183</div>
+  <div class="brand"><div class="logo" aria-hidden="true">☕</div><div class="brand-text">JAVA <em>CHRONICLES</em></div></div>
+  <div class="issue">INTERNSHIP<br>DAY 001 / 183</div>
 </header>
 <div class="book">
-<div class="episode"><span class="episode-name">Episode: First Day, First Build</span><span class="counter" id="counter" aria-live="polite">Page 1 of 8</span></div>
+<div class="episode"><span class="episode-name">First Day, First Build</span><span class="counter" id="counter" aria-live="polite">Page 1 of 8</span></div>
 <nav class="progress" id="progress" aria-label="Jump to comic page"></nav>
 <article class="comic-page" aria-labelledby="p1"><div class="page-heading"><h1 id="p1" tabindex="-1">First day. First badge.</h1><span class="time">9:00 AM</span></div><div class="panels">
 <section class="panel gold">
@@ -162,34 +127,34 @@ footer{margin:19px 3px;color:#9a9a9a;text-align:center;font-size:12px;line-heigh
 <div class="bubble"><strong>Alex</strong>I thought my first Jira ticket would be some big Spring Boot API!</div>
 <div class="bubble reply"><strong>Sam</strong>First prove you can run one Java class. Then we&#x27;ll worry about Spring.</div>
 </section>
-<section class="panel purple">
+<section class="panel purple code-panel wide">
 <div class="actors">🧔 💻</div>
 <div class="bubble"><strong>Sam</strong>Open the terminal. Our training project uses Java 21. Check both Java and the compiler.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -version
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -version
 javac -version
 git --version</pre></div>
 </section>
 </div></article>
 <article class="comic-page" aria-labelledby="p3"><div class="page-heading"><h1 id="p3" tabindex="-1">Wait. Two commands?</h1><span class="time">10:15 AM</span></div><div class="panels">
-<section class="panel pink">
+<section class="panel pink code-panel">
 <div class="actors">👨‍💻 😳</div>
 <div class="bubble"><strong>Alex</strong>java works! But javac isn&#x27;t recognized. Did I download the wrong thing?</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative output</span></span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>openjdk version &quot;21.0.x&quot;
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>openjdk version &quot;21.0.x&quot;
 javac: command not found</pre></div>
 </section>
 <section class="panel purple">
 <div class="actors">🧔 ☕</div>
 <div class="bubble"><strong>Sam</strong>The java launcher runs Java programs. javac compiles source into bytecode. A runtime installation alone might not provide the compiler, or your PATH could be wrong.</div>
 </section>
-<section class="panel blue">
+<section class="panel blue code-panel">
 <div class="actors">👨‍💻 🔧</div>
 <div class="bubble"><strong>Alex</strong>I&#x27;ll configure the approved JDK and point the IDE and PATH at it. Let me check again.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -version
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -version
 javac -version</pre></div>
 </section>
-<section class="panel green">
+<section class="panel green code-panel">
 <div class="actors">👨‍💻 ✅</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative output</span></span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>openjdk version &quot;21.0.x&quot;
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>openjdk version &quot;21.0.x&quot;
 javac 21.0.x</pre></div>
 <div class="bubble"><strong>Sam</strong>Both tools now report the expected major version. Good. That&#x27;s a JDK: runtime plus development tools.</div>
 </section>
@@ -199,10 +164,10 @@ javac 21.0.x</pre></div>
 <div class="actors">🧔 🗺️</div>
 <div class="bubble"><strong>Sam</strong>The first thing we&#x27;re going to create is a tiny entry point. The real product will eventually track survey projects, files and quality checks. Today: just a startup message.</div>
 </section>
-<section class="panel blue">
+<section class="panel blue code-panel">
 <div class="actors">👨‍💻 ⌨️</div>
 <div class="bubble"><strong>Alex</strong>I&#x27;ll create the class in the project&#x27;s bootstrap package.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java</span></span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.bootstrap;
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.bootstrap;
 
 <span class="kw">public</span> <span class="kw">class</span> GeoSurveyBootstrap {
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="method">main</span>(String[] args) {
@@ -222,17 +187,17 @@ javac 21.0.x</pre></div>
 </section>
 </div></article>
 <article class="comic-page" aria-labelledby="p5"><div class="page-heading"><h1 id="p5" tabindex="-1">The disappearing class.</h1><span class="time">1:15 PM</span></div><div class="panels">
-<section class="panel blue">
+<section class="panel blue code-panel">
 <div class="scene"><span class="scene-label">From the project root</span></div>
 <div class="actors">👨‍💻 💻</div>
 <div class="bubble"><strong>Alex</strong>Let&#x27;s compile the source.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>javac -d out src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java</pre></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>javac -d out src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java</pre></div>
 <div class="bubble"><strong>Alex</strong>No compiler errors. Now I run it!</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -cp out GeoSurveyBootstrap</pre></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -cp out GeoSurveyBootstrap</pre></div>
 </section>
-<section class="panel pink">
+<section class="panel pink code-panel">
 <div class="actors">😱 💥</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative launch error</span></span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="err">Error: Could not find or load main class GeoSurveyBootstrap</span>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative launch error</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="err">Error: Could not find or load main class GeoSurveyBootstrap</span>
 <span class="err">Caused by: java.lang.ClassNotFoundException: GeoSurveyBootstrap</span></pre></div>
 <div class="bubble"><strong>Alex</strong>But I literally just compiled it! Did Java eat my class?</div>
 </section>
@@ -247,14 +212,14 @@ javac 21.0.x</pre></div>
 </section>
 </div></article>
 <article class="comic-page" aria-labelledby="p6"><div class="page-heading"><h1 id="p6" tabindex="-1">Hello, GeoSurvey!</h1><span class="time">2:10 PM</span></div><div class="panels">
-<section class="panel blue">
+<section class="panel blue code-panel">
 <div class="actors">👨‍💻 ⌨️</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -cp out com.gisjava.bootstrap.GeoSurveyBootstrap</pre></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>java -cp out com.gisjava.bootstrap.GeoSurveyBootstrap</pre></div>
 <div class="bubble"><strong>Alex</strong>Classpath root, then the package-qualified class name. Please work...</div>
 </section>
-<section class="panel green">
+<section class="panel green code-panel">
 <div class="actors">🎉 💻 ✅</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected output</span></span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">GeoSurvey Operations Platform is ready.</span></pre></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">GeoSurvey Operations Platform is ready.</span></pre></div>
 <div class="bubble"><strong>Alex</strong>YES! One whole line of output!</div>
 </section>
 <section class="panel purple">
@@ -269,11 +234,11 @@ javac 21.0.x</pre></div>
 </section>
 </div></article>
 <article class="comic-page" aria-labelledby="p7"><div class="page-heading"><h1 id="p7" tabindex="-1">The handoff.</h1><span class="time">4:30 PM</span></div><div class="panels">
-<section class="panel blue">
+<section class="panel blue code-panel">
 <div class="scene"><span class="scene-label">Ticket update</span></div>
 <div class="actors">👨‍💻 📝</div>
 <div class="bubble"><strong>Alex</strong>I&#x27;ll record the JDK version, the compile command, the launch command and the startup output. Then anyone can repeat the check.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Text</span><span class="code-file">GEO-I-001 · Local setup note</span></span><button type="button" class="copy" aria-label="Copy Text code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>JDK target: 21
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Text</span><span class="code-file">GEO-I-001 · Local setup note</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Text code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>JDK target: 21
 Compilation: successful
 Launch: package-qualified class name
 Expected: GeoSurvey Operations Platform is ready.</pre></div>
@@ -282,9 +247,9 @@ Expected: GeoSurvey Operations Platform is ready.</pre></div>
 <div class="actors">🧔 👀</div>
 <div class="bubble"><strong>Sam</strong>Nice. Keep generated out/ files out of Git. Only the source and useful documentation belong in the change.</div>
 </section>
-<section class="panel blue">
+<section class="panel blue code-panel">
 <div class="actors">👨‍💻 🔀</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal · review local changes</span></span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git status --short
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal · review local changes</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git status --short
 git diff --stat</pre></div>
 <div class="bubble"><strong>Alex</strong>I&#x27;ll review the files with you before committing anything.</div>
 </section>
