@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Java Chronicles — Internship Day 002: The Project Folder That Looked Like a Maze</title>
 <style>
 :root{
@@ -20,7 +23,7 @@ button{font:inherit}
 .episode{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
 .episode-name{font-weight:800;font-size:12px;letter-spacing:.055em;text-transform:uppercase}
 .counter{font-weight:800;font-size:12px;color:#555}
-.progress{display:grid;grid-template-columns:repeat(auto-fit,minmax(24px,1fr));gap:5px;margin-bottom:24px}
+.progress{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:24px}
 .progress button{height:10px;border:1.5px solid var(--ink);border-radius:3px;background:#e4dbcd;padding:0;cursor:pointer}
 .progress button.done{background:var(--yellow)}
 .progress button.current{background:var(--ink)}
@@ -79,175 +82,107 @@ footer{margin:18px 0 0;text-align:center;color:#4e4a44;font-size:12px;font-weigh
 .method{color:#f7f2e9}
 @media(max-width:620px){.brand-text{font-size:clamp(19px,5.5vw,26px)}.issue{white-space:nowrap}.time{flex-shrink:0}}
 @media print{.journey-link,.copy{display:none}}
-
-.ui-screen{background:#fffaf0;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:12px;font-size:14px;line-height:1.5}
-.ui-screen strong{display:block;padding-bottom:5px;border-bottom:1px solid #d3c9b9;margin-bottom:7px}.ui-screen ol{margin:0;padding-left:22px}.ui-screen li+li{margin-top:5px}
-.ui-screen code{overflow-wrap:anywhere}.source-links{text-align:center;margin-top:12px;font-size:12px;line-height:1.5}.source-links a{color:var(--ink)}
-.progress button{min-width:0}
-@media(max-width:620px){.page-heading h1{font-size:clamp(24px,6.5vw,34px);overflow-wrap:anywhere}.actors{flex-wrap:wrap}.terminal-top .dots{white-space:nowrap}}
-</style></head>
-<body><main class="wrap">
+</style>
+</head>
+<body>
+<main class="wrap">
 <a class="journey-link" href="https://github.com/sabareeshrao/Java-Comic-/blob/main/index.html">← All episodes</a>
-<header class="masthead"><div class="brand"><div class="logo" aria-hidden="true">☕</div><div class="brand-text">JAVA <em>CHRONICLES</em></div></div><div class="issue">INTERNSHIP<br>DAY 002 / 183</div></header>
-<div class="book"><div class="episode"><span class="episode-name">The Project Folder That Looked Like a Maze</span><span class="counter" id="counter" aria-live="polite">Page 1 of 19</span></div><nav class="progress" id="progress" aria-label="Jump to comic page"></nav>
-<article class="comic-page" aria-labelledby="p1"><div class="page-heading"><h1 id="p1" tabindex="-1">Back at the maze.</h1><span class="time">9:00 AM</span></div><div class="panels">
+<header class="masthead">
+  <div class="brand"><div class="logo" aria-hidden="true">☕</div><div class="brand-text">JAVA <em>CHRONICLES</em></div></div>
+  <div class="issue">INTERNSHIP<br>DAY 002 / 183</div>
+</header>
+<div class="book">
+<div class="episode"><span class="episode-name">The Project Folder That Looked Like a Maze</span><span class="counter" id="counter" aria-live="polite">Page 1 of 8</span></div>
+<nav class="progress" id="progress" aria-label="Jump to comic page"></nav>
+<article class="comic-page" aria-labelledby="p1">
+<div class="page-heading"><h1 id="p1" tabindex="-1">The folder maze.</h1><span class="time">9:00 AM</span></div>
+<div class="panels">
 <section class="panel gold">
+<div class="scene"><span class="scene-label">Day two • At the desk</span></div>
 <div class="actors">👨‍💻 ☕</div>
-<div class="bubble"><strong>Alex</strong>Day one: compiler and a working bootstrap. Today I&#x27;m supposed to add a feature without ruining the project.</div>
+<div class="bubble"><strong>Alex · Java Intern</strong>Yesterday I printed one line. Today I&#x27;m opening the whole project. Surely it can&#x27;t be that complicated.</div>
 </section>
 <section class="panel purple">
-<div class="actors">🧔 📁</div>
-<div class="bubble"><strong>Sam</strong>First reopen yesterday&#x27;s exact project. No new random repository.</div>
+<div class="actors actor-pair">👨‍💻 📁 <span class="sfx">OH NO!</span></div>
+<div class="bubble"><strong>Alex</strong>src? pom.xml? out? Why are there so many folders already? Where do I even write Java?</div>
 </section>
-<section class="panel blue wide">
-<div class="ui-screen"><strong>IntelliJ</strong><ol><li>Open the existing GeoSurvey project from Recent Projects, or File → Open.</li><li>Choose C:\Users\Alex\dev\GeoSurvey.</li><li>Wait for the Maven project to finish loading.</li><li>Open the Project and Terminal tool windows.</li></ol></div>
-<div class="bubble"><strong>Alex</strong>Same Java 21 Project SDK, same pom.xml, same bootstrap.</div>
+<section class="panel blue">
+<div class="actors">🧔 💻</div>
+<div class="bubble"><strong>Sam · Senior Java Developer</strong>Before changing code, understand the project structure. Open the root folder, not a random .java file.</div>
 </section>
-</div></article>
-<article class="comic-page" aria-labelledby="p2"><div class="page-heading"><h1 id="p2" tabindex="-1">Verify before editing.</h1><span class="time">9:15 AM</span></div><div class="panels">
-<section class="panel blue code-panel wide">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Confirm today&#x27;s starting point</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>Set-Location (Join-Path $HOME &#x27;dev\GeoSurvey&#x27;)
-git status --short
-git log -1 --oneline
-java -version
-javac -version
-javac -d out src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java
-java -cp out com.gisjava.bootstrap.GeoSurveyBootstrap</pre></div>
-<div class="bubble"><strong>Alex</strong>I run yesterday&#x27;s program before modifying anything.</div>
+<section class="panel green">
+<div class="actors">👨‍💻 🗺️</div>
+<div class="bubble"><strong>Alex</strong>A map for the project that makes maps. Very appropriate.</div>
 </section>
-<section class="panel green code-panel">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative starting result</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>&lt;commit-id&gt; Initialize GeoSurvey Java bootstrap
-openjdk version &quot;21.0.x&quot;
-javac 21.0.x
-<span class="ok">GeoSurvey Operations Platform is ready.</span></pre></div>
-<div class="bubble"><strong>Sam</strong>A clean status and known working baseline let us separate new bugs from old ones.</div>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p2">
+<div class="page-heading"><h1 id="p2" tabindex="-1">What lives where?</h1><span class="time">9:30 AM</span></div>
+<div class="panels">
+<section class="panel blue">
+<div class="actors">🧔 📂</div>
+<div class="bubble"><strong>Sam</strong>The Maven project keeps application source in src/main/java. Tests will live in src/test/java. Remember yesterday&#x27;s out folder? That&#x27;s generated.</div>
 </section>
-<section class="panel gold">
-<div class="actors">👨‍💻 😅</div>
-<div class="bubble"><strong>Alex</strong>I refuse to break yesterday&#x27;s single line of glory.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p3"><div class="page-heading"><h1 id="p3" tabindex="-1">Read the project folders.</h1><span class="time">9:35 AM</span></div><div class="panels">
-<section class="panel blue code-panel">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Inspect project files</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>Get-ChildItem -Force -Name
-Get-ChildItem src -Recurse -File -Name</pre></div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Illustrative layout</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>.git
-.gitignore
-pom.xml
-src
-out
-
-main\java\com\gisjava\bootstrap\GeoSurveyBootstrap.java</pre></div>
-<div class="bubble"><strong>Alex</strong>The generated out folder is there but ignored. Real source lives in src.</div>
-</section>
-<section class="panel purple">
-<div class="actors">🧔 🧭</div>
-<div class="bubble"><strong>Sam</strong>In IntelliJ, expand src/main/java. The bootstrap package contains the entry point. src/test/java is ready for future tests. pom.xml describes the build.</div>
+<section class="panel cream code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Text</span><span class="code-file">Project root · simplified view</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Text code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>GIS-Java/
+├── pom.xml
+├── .gitignore
+└── src/
+    └── main/
+        └── java/
+            └── com/gisjava/bootstrap/
+                └── GeoSurveyBootstrap.java</pre></div>
+<div class="bubble"><strong>Alex</strong>The folder matches the package we used yesterday!</div>
 </section>
 <section class="panel gold code-panel wide">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">XML</span><span class="code-file">pom.xml · existing release setting</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy XML code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>&lt;properties&gt;
+<div class="actors">👨‍💻 💡</div>
+<div class="bubble"><strong>Sam</strong>pom.xml declares the project identity and build settings. This project targets Java 21. No Spring Boot yet.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">XML</span><span class="code-file">pom.xml · properties excerpt</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy XML code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>&lt;properties&gt;
     &lt;maven.compiler.release&gt;21&lt;/maven.compiler.release&gt;
     &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
 &lt;/properties&gt;</pre></div>
-<div class="bubble"><strong>Alex</strong>The Maven release matches the JDK we configured yesterday. No need to modify it.</div>
 </section>
-</div></article>
-<article class="comic-page" aria-labelledby="p4"><div class="page-heading"><h1 id="p4" tabindex="-1">The assigned feature.</h1><span class="time">10:00 AM</span></div><div class="panels">
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p3">
+<div class="page-heading"><h1 id="p3" tabindex="-1">A real ticket!</h1><span class="time">10:05 AM</span></div>
+<div class="panels">
 <section class="panel purple">
-<div class="scene"><span class="scene-label">Team stand-up</span></div>
+<div class="scene"><span class="scene-label">Stand-up</span></div>
 <div class="actors">👩‍💼 📋</div>
-<div class="bubble"><strong>Maya</strong>Operations needs each survey identified by a code and a name. For today&#x27;s training ticket, print one project summary. No database or UI yet.</div>
+<div class="bubble"><strong>Maya · Team Lead</strong>Operations needs a way to identify a survey project. Start with a small console example. We&#x27;ll connect it to a database much later.</div>
 </section>
 <section class="panel blue">
-<div class="ticket"><b>JIRA · GEO-I-002</b><br><strong>Create a project summary</strong><ul><li>Example project code: SUR-001.</li><li>Example project name: North Ridge Survey.</li><li>Store both in a single object.</li><li>Print SUR-001 | North Ridge Survey while preserving the startup message.</li></ul></div>
-<div class="bubble"><strong>Alex</strong>I&#x27;ll work against the test values. Not actual customer records.</div>
+<div class="ticket"><b>JIRA · GEO-I-002</b><br><strong>Display a survey project</strong><ul><li>Store a project code and project name together.</li><li>Print one readable project summary.</li><li>Keep the startup program separate from the project data.</li></ul></div>
+<div class="bubble"><strong>Alex</strong>Okay. So two pieces of information, one printed line.</div>
 </section>
-<section class="panel green code-panel wide">
-<div class="actors">🧔 ✅</div>
-<div class="bubble"><strong>Sam</strong>Create a branch first. Keep the main baseline intact.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">New local feature branch</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git switch -c feature/geo-i-002-project-summary
-git branch --show-current</pre></div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p5"><div class="page-heading"><h1 id="p5" tabindex="-1">The two-string proposal.</h1><span class="time">10:15 AM</span></div><div class="panels">
 <section class="panel gold code-panel">
 <div class="actors">👨‍💻 ⌨️</div>
-<div class="bubble"><strong>Alex</strong>I could just put two strings inside main.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">Proposal · not saved</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>String code = <span class="str">&quot;SUR-001&quot;</span>;
+<div class="bubble"><strong>Alex</strong>Easy! I&#x27;ll add two strings to main and concatenate them.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">First thought · fragment</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>String code = <span class="str">&quot;SUR-001&quot;</span>;
 String name = <span class="str">&quot;North Ridge Survey&quot;</span>;
 System.out.println(code + <span class="str">&quot; | &quot;</span> + name);</pre></div>
 </section>
 <section class="panel pink">
 <div class="actors">🧔 ✋</div>
-<div class="bubble"><strong>Sam</strong>That may print one line, but now main owns the data. When we have many projects, separate variables get awkward.</div>
+<div class="bubble"><strong>Sam</strong>Wait. What happens when we need fifty projects? A Java class can represent a project as one object. Let&#x27;s give the data its own home.</div>
 </section>
-<section class="panel purple wide">
-<div class="actors">👨‍💻 💭</div>
-<div class="bubble"><strong>Alex</strong>So a class groups the attributes and behavior into one entity. I&#x27;ll create a separate SurveyProject class.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p6"><div class="page-heading"><h1 id="p6" tabindex="-1">Create the domain package.</h1><span class="time">10:25 AM</span></div><div class="panels">
-<section class="panel blue">
-<div class="ui-screen"><strong>IntelliJ Project panel</strong><ol><li>Expand src/main/java.</li><li>Right-click the java source root, not the existing bootstrap package.</li><li>New → Package.</li><li>Enter com.gisjava.domain and confirm.</li><li>Right-click com.gisjava.domain → New → Java Class.</li><li>Name it SurveyProject; choose Class.</li></ol></div>
-<div class="bubble"><strong>Alex</strong>Now there&#x27;s a new sibling package beside bootstrap.</div>
-</section>
-<section class="panel cream code-panel">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Text</span><span class="code-file">Expected source tree</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Text code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>src/main/java/com/gisjava/
-├── bootstrap/
-│   └── GeoSurveyBootstrap.java
-└── domain/
-    └── SurveyProject.java</pre></div>
-<div class="bubble"><strong>Sam</strong>Good. The startup class stays in bootstrap; the business entity lives in domain.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p7"><div class="page-heading"><h1 id="p7" tabindex="-1">Give the object its fields.</h1><span class="time">10:40 AM</span></div><div class="panels">
-<section class="panel blue code-panel wide">
-<div class="actors">👨‍💻 ⌨️</div>
-<div class="bubble"><strong>Alex</strong>I open SurveyProject.java. Inside the generated class body I add two fields.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">SurveyProject.java · field stage</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.domain;
-
-<span class="kw">public</span> <span class="kw">class</span> SurveyProject {
-    <span class="kw">private</span> <span class="kw">final</span> String code;
-    <span class="kw">private</span> <span class="kw">final</span> String name;
-}</pre></div>
-</section>
-<section class="panel pink">
-<div class="actors">👨‍💻 😱</div>
-<div class="bubble"><strong>Alex</strong>The editor underlines the fields. It says the final variables might not have been initialized.</div>
-</section>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p4">
+<div class="page-heading"><h1 id="p4" tabindex="-1">A class of its own.</h1><span class="time">11:15 AM</span></div>
+<div class="panels">
 <section class="panel purple">
-<div class="actors">🧔 💡</div>
-<div class="bubble"><strong>Sam</strong>final instance fields must be initialized before construction completes. Add a constructor. Don&#x27;t remove final just to hide the error.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p8"><div class="page-heading"><h1 id="p8" tabindex="-1">Add the constructor.</h1><span class="time">10:50 AM</span></div><div class="panels">
-<section class="panel blue code-panel wide">
-<div class="bubble"><strong>Alex</strong>I place the constructor below the fields, before the closing class brace.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">SurveyProject.java · full intermediate class</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.domain;
-
-<span class="kw">public</span> <span class="kw">class</span> SurveyProject {
-    <span class="kw">private</span> <span class="kw">final</span> String code;
-    <span class="kw">private</span> <span class="kw">final</span> String name;
-
-    <span class="kw">public</span> SurveyProject(String code, String name) {
-        <span class="kw">this</span>.code = code;
-        <span class="kw">this</span>.name = name;
-    }
-}</pre></div>
-</section>
-<section class="panel purple">
-<div class="actors">🧔 🔍</div>
-<div class="bubble"><strong>Sam</strong>this.code means the current object&#x27;s field. code alone is the constructor parameter. Each new object receives its own values.</div>
+<div class="actors">🧔 👨‍💻</div>
+<div class="bubble"><strong>Sam</strong>Create a domain package. That&#x27;s where we&#x27;ll model the survey application&#x27;s business objects.</div>
 </section>
 <section class="panel green">
-<div class="actors">👨‍💻 ✅</div>
-<div class="bubble"><strong>Alex</strong>The final-field warnings are gone. I still need a way to format the project.</div>
+<div class="actors">👨‍💻 💡</div>
+<div class="bubble"><strong>Alex</strong>A SurveyProject object should hold its own code and name. I&#x27;ll let the constructor set both.</div>
 </section>
-</div></article>
-<article class="comic-page" aria-labelledby="p9"><div class="page-heading"><h1 id="p9" tabindex="-1">Add the business behavior.</h1><span class="time">11:05 AM</span></div><div class="panels">
 <section class="panel blue code-panel wide">
-<div class="bubble"><strong>Alex</strong>Below the constructor I add summary(). It returns a String; it doesn&#x27;t print directly.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">SurveyProject.java · full final source</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.domain;
+<div class="scene"><span class="scene-label">New file · domain model</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">src/main/java/com/gisjava/domain/SurveyProject.java</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.domain;
 
 <span class="kw">public</span> <span class="kw">class</span> SurveyProject {
     <span class="kw">private</span> <span class="kw">final</span> String code;
@@ -262,76 +197,49 @@ System.out.println(code + <span class="str">&quot; | &quot;</span> + name);</pre
         <span class="kw">return</span> code + <span class="str">&quot; | &quot;</span> + name;
     }
 }</pre></div>
+<div class="bubble"><strong>Alex</strong>Private fields stop other classes from directly changing them. final prevents reassignment. summary() formats the values together.</div>
 </section>
-<section class="panel purple">
-<div class="actors">🧔 ☕</div>
-<div class="bubble"><strong>Sam</strong>Why return the string instead of printing inside the domain class?</div>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p5">
+<div class="page-heading"><h1 id="p5" tabindex="-1">Who is SurveyProject?</h1><span class="time">1:10 PM</span></div>
+<div class="panels">
+<section class="panel gold">
+<div class="actors">👨‍💻 🍕</div>
+<div class="bubble"><strong>Alex</strong>Back from lunch! Let&#x27;s use my new class in yesterday&#x27;s bootstrap.</div>
 </section>
-<section class="panel green">
-<div class="actors">👨‍💻 💡</div>
-<div class="bubble"><strong>Alex</strong>Other callers can display it, log it or test it. The startup code can choose where to print. Ctrl+S.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p10"><div class="page-heading"><h1 id="p10" tabindex="-1">Change yesterday&#x27;s main.</h1><span class="time">11:25 AM</span></div><div class="panels">
 <section class="panel blue code-panel">
-<div class="ui-screen"><strong>IntelliJ → bootstrap package</strong><ol><li>Open GeoSurveyBootstrap.java.</li><li>Keep the package statement, main method and startup println.</li><li>Inside main, immediately after the existing println, add the three new lines.</li><li>Save the file.</li></ol></div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">New lines inside main</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>SurveyProject project =
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">GeoSurveyBootstrap.java · added lines</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>SurveyProject project =
     <span class="kw">new</span> SurveyProject(<span class="str">&quot;SUR-001&quot;</span>, <span class="str">&quot;North Ridge Survey&quot;</span>);
+
 System.out.println(project.summary());</pre></div>
-<div class="bubble"><strong>Alex</strong>I create a SurveyProject object with the requested synthetic values.</div>
+<div class="bubble"><strong>Alex</strong>Now compile both source files.</div>
 </section>
-<section class="panel pink">
-<div class="actors">👨‍💻 🔴</div>
-<div class="bubble"><strong>Alex</strong>The name SurveyProject is red. I&#x27;m ignoring the import suggestion for a moment so I can see what the compiler says.</div>
-</section>
-<section class="panel purple wide">
-<div class="actors">🧔 🧪</div>
-<div class="bubble"><strong>Sam</strong>That&#x27;s useful in a sandbox. Let&#x27;s reproduce the issue using the same compiler as yesterday.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p11"><div class="page-heading"><h1 id="p11" tabindex="-1">Reproduce the compiler error.</h1><span class="time">11:40 AM</span></div><div class="panels">
-<section class="panel blue code-panel wide">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Both files · from project root</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>$sources = @(
-    &quot;src/main/java/com/gisjava/domain/SurveyProject.java&quot;
-    &quot;src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java&quot;
-)
-javac -d out @sources
-$LASTEXITCODE</pre></div>
-<div class="bubble"><strong>Alex</strong>Both source files are included. It&#x27;s not a missing file.</div>
-</section>
-<section class="panel pink code-panel">
-<div class="actors actor-pair">😱 💥 <span class="sfx">CANNOT FIND SYMBOL!</span></div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected error excerpt</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="err">error: cannot find symbol</span>
-        SurveyProject project =
-        ^
+<section class="panel pink code-panel wide">
+<div class="actors actor-pair">😱 💥 <span class="sfx">COMPILE ERROR!</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Compiler output · excerpt</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="err">error: cannot find symbol</span>
+    SurveyProject project =
+    ^
   symbol:   class SurveyProject
   location: class GeoSurveyBootstrap</pre></div>
-<div class="bubble"><strong>Alex</strong>The compiler knows the files but can&#x27;t resolve the simple name here.</div>
+<div class="bubble"><strong>Alex</strong>But I created the class literally ten minutes ago!</div>
 </section>
 <section class="panel purple">
 <div class="actors">🧔 🔍</div>
-<div class="bubble"><strong>Sam</strong>The class is public, but its package differs. Java needs a qualified name or an import. Do not move both classes into one package just to make it compile.</div>
+<div class="bubble"><strong>Sam</strong>The two classes live in different packages. The bootstrap needs an import, or it must use the fully qualified class name.</div>
 </section>
-</div></article>
-<article class="comic-page" aria-labelledby="p12"><div class="page-heading"><h1 id="p12" tabindex="-1">Fix the import.</h1><span class="time">1:10 PM</span></div><div class="panels">
-<section class="panel blue">
-<div class="ui-screen"><strong>IntelliJ editor · quick fix</strong><ol><li>Click the red SurveyProject reference.</li><li>Press Alt+Enter.</li><li>Choose the import-class suggestion for com.gisjava.domain.SurveyProject.</li><li>Verify IntelliJ inserted the import after package, before the class.</li><li>Save with Ctrl+S.</li></ol></div>
-<div class="bubble"><strong>Alex</strong>If the suggestion is unavailable, type the import manually exactly as shown.</div>
+<section class="panel green">
+<div class="actors">👨‍💻 🤦</div>
+<div class="bubble"><strong>Alex</strong>Yesterday I forgot the package name when launching. Today I forgot the import when compiling. Java and I are building a relationship.</div>
 </section>
-<section class="panel cream code-panel">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">Corrected package and import</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.bootstrap;
-
-<span class="kw">import</span> com.gisjava.domain.SurveyProject;</pre></div>
-<div class="bubble"><strong>Sam</strong>An import resolves a type&#x27;s simple name. It is not a file copy, not an install, and does not execute the constructor.</div>
-</section>
-<section class="panel green wide">
-<div class="actors">👨‍💻 ✅</div>
-<div class="bubble"><strong>Alex</strong>The red reference is gone. Now I&#x27;ll recompile instead of trusting a green editor.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p13"><div class="page-heading"><h1 id="p13" tabindex="-1">The full corrected file.</h1><span class="time">1:20 PM</span></div><div class="panels">
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p6">
+<div class="page-heading"><h1 id="p6" tabindex="-1">Two files. One build.</h1><span class="time">2:15 PM</span></div>
+<div class="panels">
 <section class="panel blue code-panel wide">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">GeoSurveyBootstrap.java · full final source</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.bootstrap;
+<div class="scene"><span class="scene-label">The corrected bootstrap</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.bootstrap;
 
 <span class="kw">import</span> com.gisjava.domain.SurveyProject;
 
@@ -341,136 +249,89 @@ $LASTEXITCODE</pre></div>
 
         SurveyProject project =
             <span class="kw">new</span> SurveyProject(<span class="str">&quot;SUR-001&quot;</span>, <span class="str">&quot;North Ridge Survey&quot;</span>);
+
         System.out.println(project.summary());
     }
 }</pre></div>
-<div class="bubble"><strong>Alex</strong>I double-check the original startup line, the import, object creation, and summary call. Save.</div>
-</section>
-<section class="panel purple">
-<div class="actors">🧔 🧐</div>
-<div class="bubble"><strong>Sam</strong>Compare it with yesterday&#x27;s class. We added the import and the three lines in main. We didn&#x27;t change the project SDK or the pom.xml.</div>
-</section>
-<section class="panel gold">
-<div class="actors">👨‍💻 💡</div>
-<div class="bubble"><strong>Alex</strong>Small, scoped change. Easier to review if something breaks.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p14"><div class="page-heading"><h1 id="p14" tabindex="-1">Compile and launch.</h1><span class="time">1:35 PM</span></div><div class="panels">
-<section class="panel blue code-panel wide">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Recompile and run only if compilation succeeds</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>$sources = @(
-    &quot;src/main/java/com/gisjava/domain/SurveyProject.java&quot;
-    &quot;src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java&quot;
-)
-javac -d out @sources
-if ($LASTEXITCODE -ne 0) { throw &quot;Compilation failed&quot; }
-java -cp out com.gisjava.bootstrap.GeoSurveyBootstrap
-$LASTEXITCODE</pre></div>
-<div class="bubble"><strong>Alex</strong>I check javac&#x27;s exit code before launching. Otherwise I might accidentally run yesterday&#x27;s stale class files.</div>
-</section>
-<section class="panel green code-panel">
-<div class="actors actor-pair">💻 🎉 <span class="sfx">SUCCESS!</span></div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">GeoSurvey Operations Platform is ready.</span>
-<span class="ok">SUR-001 | North Ridge Survey</span>
-0</pre></div>
-<div class="bubble"><strong>Alex</strong>The startup line is preserved and the new summary matches the ticket.</div>
-</section>
-<section class="panel purple">
-<div class="actors">🧔 ✅</div>
-<div class="bubble"><strong>Sam</strong>Now run the same main from IntelliJ with the green triangle. Compare the Run window with your terminal output.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p15"><div class="page-heading"><h1 id="p15" tabindex="-1">Verify a second project.</h1><span class="time">2:00 PM</span></div><div class="panels">
-<section class="panel blue code-panel">
-<div class="actors">👨‍💻 🧪</div>
-<div class="bubble"><strong>Sam</strong>One example might be hard-coded. Let&#x27;s verify another set of values without adding temporary test data to the committed bootstrap.</div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Start JShell against compiled classes</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>jshell --class-path out</pre></div>
-<div class="bubble"><strong>Alex</strong>JShell is in our JDK. It lets me evaluate Java expressions without creating another production class.</div>
+<div class="bubble"><strong>Alex</strong>Added the import. The bootstrap now creates a domain object and calls its method.</div>
 </section>
 <section class="panel cream code-panel">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">JShell input</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">import</span> com.gisjava.domain.SurveyProject;
-var second = <span class="kw">new</span> SurveyProject(<span class="str">&quot;SUR-002&quot;</span>, <span class="str">&quot;River Bend Survey&quot;</span>);
-System.out.println(second.summary());</pre></div>
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected printed line</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">SUR-002 | River Bend Survey</span></pre></div>
-<div class="bubble"><strong>Alex</strong>The second object has different data. That&#x27;s what we needed.</div>
-</section>
-<section class="panel green code-panel wide">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Text</span><span class="code-file">JShell command</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Text code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>/exit</pre></div>
-<div class="bubble"><strong>Sam</strong>Exit JShell. This was a small manual check, not an automated unit test. We&#x27;ll introduce proper tests as the project grows.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p16"><div class="page-heading"><h1 id="p16" tabindex="-1">Review the exact changes.</h1><span class="time">3:50 PM</span></div><div class="panels">
-<section class="panel blue code-panel wide">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Inspect local changes</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git status --short
-git diff -- src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java
-Get-Content src/main/java/com/gisjava/domain/SurveyProject.java</pre></div>
-<div class="bubble"><strong>Alex</strong>git diff shows the modified tracked bootstrap. The new class is untracked, so I inspect it directly.</div>
-</section>
-<section class="panel purple">
-<div class="actors">🧔 🔍</div>
-<div class="bubble"><strong>Sam</strong>Check there are no unexpected IDE files, generated outputs, passwords or real project data.</div>
+<div class="actors">👨‍💻 ⌨️</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal · from project root</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>javac -d out \
+  src/main/java/com/gisjava/domain/SurveyProject.java \
+  src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java
+
+java -cp out com.gisjava.bootstrap.GeoSurveyBootstrap</pre></div>
+<div class="bubble"><strong>Alex</strong>Compile both classes into out, then run the fully qualified bootstrap class.</div>
 </section>
 <section class="panel green code-panel">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected status lines</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre> M src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java
-?? src/main/java/com/gisjava/domain/</pre></div>
-<div class="bubble"><strong>Alex</strong>Only the intended source changes.</div>
+<div class="actors actor-pair">💻 🎉 <span class="sfx">IT WORKS!</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">GeoSurvey Operations Platform is ready.</span>
+<span class="ok">SUR-001 | North Ridge Survey</span></pre></div>
+<div class="bubble"><strong>Alex</strong>One object. One summary. Zero errors!</div>
 </section>
-</div></article>
-<article class="comic-page" aria-labelledby="p17"><div class="page-heading"><h1 id="p17" tabindex="-1">Stage, inspect, commit.</h1><span class="time">4:10 PM</span></div><div class="panels">
-<section class="panel blue code-panel wide">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Stage the two source files</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git add src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java src/main/java/com/gisjava/domain/SurveyProject.java
-git diff --cached --stat
-git diff --cached</pre></div>
-<div class="bubble"><strong>Alex</strong>Now both files show in the staged diff. I read the actual added lines.</div>
-</section>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p7">
+<div class="page-heading"><h1 id="p7" tabindex="-1">Don&#x27;t commit the mess.</h1><span class="time">4:10 PM</span></div>
+<div class="panels">
 <section class="panel purple">
-<div class="actors">🧔 🧐</div>
-<div class="bubble"><strong>Sam</strong>Confirmed: the fields belong to the object, summary returns a String, and main displays it. No extraneous changes.</div>
+<div class="actors">🧔 🔀</div>
+<div class="bubble"><strong>Sam</strong>Before we call it done, check what changed. Source and useful configuration belong in Git. Compiler output does not.</div>
 </section>
-<section class="panel green code-panel">
-<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">PowerShell</span><span class="code-file">Commit and inspect</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy PowerShell code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git commit -m &quot;Add survey project summary&quot;
-git status --short
-git log -1 --oneline</pre></div>
-<div class="bubble"><strong>Alex</strong>Local feature commit done. No remote push or invented deployment.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p18"><div class="page-heading"><h1 id="p18" tabindex="-1">Acceptance and handoff.</h1><span class="time">4:40 PM</span></div><div class="panels">
-<section class="panel blue">
-<div class="ticket"><b>JIRA · GEO-I-002</b><br><strong>Acceptance check</strong><ul><li>Startup output still prints.</li><li>First project prints SUR-001 | North Ridge Survey.</li><li>Second synthetic project formats independently.</li><li>Compile passes and no generated files are committed.</li><li>Two intended source files reviewed.</li></ul></div>
-<div class="bubble"><strong>Maya</strong>The local training feature is complete. Show me what&#x27;s changed, not just &#x27;fixed&#x27;.</div>
-</section>
-<section class="panel purple">
-<div class="actors">🧔 🤔</div>
-<div class="bubble"><strong>Sam</strong>Suppose an interviewer asks why we needed a constructor, a separate domain class, or import. Explain those decisions using what you actually changed.</div>
-</section>
-<section class="panel gold wide">
-<div class="actors">👨‍💻 😎</div>
-<div class="bubble"><strong>Alex</strong>The constructor initializes the fields; the domain class owns project data and behavior; the import makes its type visible by simple name from another package.</div>
-</section>
-</div></article>
-<article class="comic-page" aria-labelledby="p19"><div class="page-heading"><h1 id="p19" tabindex="-1">Tomorrow&#x27;s bug arrives.</h1><span class="time">5:15 PM</span></div><div class="panels">
-<section class="panel pink">
-<div class="actors">🧔 👀</div>
-<div class="bubble"><strong>Sam</strong>One more question. What happens if operations gives you an empty project code? Your constructor doesn&#x27;t validate it yet.</div>
-</section>
-<section class="panel gold">
-<div class="actors">👨‍💻 😅</div>
-<div class="bubble"><strong>Alex</strong>I can create a project without a usable identifier. That wasn&#x27;t in today&#x27;s requirements.</div>
+<section class="panel blue code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Text</span><span class="code-file">.gitignore · ensure these entries exist</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Text code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>out/
+target/</pre></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal · review changes</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git status --short
+git diff --stat
+git diff</pre></div>
+<div class="bubble"><strong>Alex</strong>I&#x27;ll inspect the modified bootstrap and the new domain source. git diff won&#x27;t show the contents of untracked files yet, so I&#x27;ll review those separately.</div>
 </section>
 <section class="panel green">
-<div class="actors">👩‍💼 📋</div>
-<div class="bubble"><strong>Maya</strong>Good catch. Tomorrow we&#x27;ll add validation, reproduce the bad input first, and prove the fix. Keep today&#x27;s class as the starting point.</div>
+<div class="actors">👩‍💼 ✅</div>
+<div class="bubble"><strong>Maya</strong>I can see the project summary in the local demonstration. Nice first feature. No database needed, just as we asked.</div>
 </section>
+<section class="panel gold">
+<div class="actors">👨‍💻 😎</div>
+<div class="bubble"><strong>Alex</strong>Yesterday: Hello world. Today: a tiny business object. At this rate the company will have a whole platform by Friday.</div>
+<div class="bubble reply"><strong>Sam</strong>That&#x27;s not how estimates work.</div>
+</section>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p8">
+<div class="page-heading"><h1 id="p8" tabindex="-1">The mentor&#x27;s question.</h1><span class="time">5:20 PM</span></div>
+<div class="panels">
 <section class="panel purple">
-<div class="actors">👨‍💻 🌇</div>
-<div class="bubble"><strong>Alex · thinking</strong>Two days in. Apparently even a class with two fields can have a bug.</div>
+<div class="actors">🧔 🤔</div>
+<div class="bubble"><strong>Sam</strong>An interviewer asks why you separated SurveyProject from the startup code. What would you say?</div>
+</section>
+<section class="panel blue">
+<div class="actors">👨‍💻 💭</div>
+<div class="bubble"><strong>Alex</strong>The bootstrap starts the application. SurveyProject represents a business entity. Separating them keeps the project data and its behavior together and lets other parts of the application use it.</div>
+</section>
+<section class="panel green">
+<div class="actors">🧔 👏</div>
+<div class="bubble"><strong>Sam</strong>Good. But what happens if operations sends an empty project code? Your constructor accepts it.</div>
+<div class="bubble reply"><strong>Alex</strong>Wait... that wasn&#x27;t in the ticket!</div>
+</section>
+<section class="panel gold">
+<div class="actors">👨‍💻 😅 🌇</div>
+<div class="bubble"><strong>Alex · thinking</strong>Two days in. Apparently good code is never really done.</div>
 <div class="narration">End of Internship · Day 002. Tomorrow: the empty project code.</div>
 <a class="end-link" href="https://github.com/sabareeshrao/Java-Comic-/blob/main/index.html">← Return to the journey</a>
 </section>
-</div></article>
+</div>
+</article>
 <noscript><p>JavaScript is disabled, so all pages are displayed above.</p></noscript>
-<nav class="navigation" aria-label="Comic navigation"><button type="button" id="prev" class="navbtn" disabled>← Previous</button><span class="pagenum" id="pagenum" aria-live="polite">1 / 19</span><button type="button" id="next" class="navbtn next">Next →</button></nav></div>
-<footer>Fictional training simulation · Windows PowerShell + IntelliJ IDEA + Java 21 · Sample paths and output; adapt to your approved environment.</footer><div class="source-links"><a href="https://www.jetbrains.com/help/idea/sdk.html">IntelliJ project and module SDK</a></div>
-</main><script>
+<nav class="navigation" aria-label="Comic navigation">
+  <button type="button" id="prev" class="navbtn" disabled>← Previous</button>
+  <span class="pagenum" id="pagenum" aria-live="polite">1 / 8</span>
+  <button type="button" id="next" class="navbtn next">Next →</button>
+</nav>
+</div>
+<footer>Fictional workplace simulation · Modern Java 21 learning environment · Demonstration commands and illustrative output. Use Previous / Next or keyboard arrows.</footer>
+</main>
+<script>
 (() => {
   const pages = [...document.querySelectorAll('.comic-page')];
   const prev = document.getElementById('prev');
@@ -543,4 +404,6 @@ git log -1 --oneline</pre></div>
     });
   });
 })();
-</script></body></html>
+</script>
+</body>
+</html>
