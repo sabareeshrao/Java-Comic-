@@ -2,6 +2,12 @@
 
 A fictional, interactive, 5.5-year workplace comic following Alex from Java intern to experienced full-stack Java developer working on the **GeoSurvey Operations Platform**. Java development is the profession; surveying and geospatial operations are the project domain.
 
+## Interview-question comics
+
+The new question-based track explains Java interview questions through self-contained, fictional GeoSurvey workplace stories, actual code changes, verification and interview dialogue. The original comic UI and navigation remain standard. Page counts follow each scenario. The earlier daily episodes remain available as an archive.
+
+- [Question 001 — What is the StringBuilder class?](interview-questions/stringbuilder.html) — 8 pages; survey validation report formatting, immutability, append, toString, testing and thread safety.
+
 ## Start reading
 
 - [Journey index](index.html) — open the HTML in a browser (GitHub's file view displays source).
