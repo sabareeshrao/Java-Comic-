@@ -5,35 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Java Chronicles — The Journey</title>
 <style>
-:root{color-scheme:dark;color:#f2f2f2;background:#080808;font-family:Roboto,Arial,Helvetica,sans-serif}
+:root{--ink:#21212b;--paper:#fffaf0;--yellow:#ffdc55;--shadow:4px 5px 0 var(--ink);font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#eee7db}
 *{box-sizing:border-box}
-body{margin:0}
-main{width:min(100% - 32px,760px);margin:28px auto 36px}
-h1{font-size:clamp(24px,5vw,32px);margin:0;letter-spacing:-.4px}
+body{margin:0;background:radial-gradient(#c6baad .8px,transparent .8px) 0 0/14px 14px;min-height:100vh}
+main{width:min(100% - 32px,970px);margin:24px auto 40px}
+.masthead{background:var(--ink);color:white;padding:18px 20px;border:3px solid var(--ink);border-radius:12px 12px 0 0}
+h1{font-size:clamp(24px,5vw,34px);font-weight:1000;letter-spacing:-1.5px;margin:0}
+h1 em{color:var(--yellow);font-style:normal}
 p{line-height:1.55}
-.subtitle{color:#bcbcbc;font-size:15px;margin:7px 0 23px}
-.book{background:#1c1c1c;padding:18px 16px;border:1px solid #343434;border-radius:19px}
-.summary{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;color:#e3e3e3;font-size:14px}
-.track{height:5px;background:#454545;border-radius:4px;margin:10px 0 22px;overflow:hidden}
-.track span{display:block;width:0.0498%;min-width:3px;height:100%;background:#d1fae5}
-h2{font-size:21px;margin:0 0 12px}
-.episode{display:block;background:#ffe6a7;border-radius:10px;padding:16px;color:#151515;text-decoration:none}
-.episode:hover{background:#ffedcf}
-.episode:focus-visible{outline:2px solid #91caff;outline-offset:4px}
-.episode small{display:block;color:#5c5547;font-size:12px;margin-bottom:6px}
-.episode strong{font-size:20px}
-.read{display:block;font-weight:700;font-size:14px;margin-top:12px}
+.subtitle{color:#e6e6e6;font-size:14px;margin:7px 0 0}
+.book{background:var(--paper);padding:clamp(13px,3.2vw,30px);border:3px solid var(--ink);border-top:0;box-shadow:6px 8px 0 #302f2b}
+.summary{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;font-size:14px}
+.track{height:10px;background:#e4dbcd;border:1.5px solid var(--ink);border-radius:3px;margin:10px 0 22px;overflow:hidden}
+.track span{display:block;width:0.0498%;min-width:3px;height:100%;background:var(--yellow)}
+h2{font-family:Impact,"Arial Black",Arial,sans-serif;font-size:clamp(28px,5vw,38px);text-transform:uppercase;margin:0 0 14px;text-shadow:2px 2px 0 var(--yellow)}
+.episode{display:block;background:#ffe7a0;border:3px solid var(--ink);padding:18px;color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.episode:hover{background:#ffdc55}.episode:focus-visible{outline:3px solid #2171dc;outline-offset:4px}
+.episode small{display:block;font-size:12px;font-weight:800;margin-bottom:6px}
+.episode strong{font-size:22px}.read{display:block;font-weight:900;font-size:14px;margin-top:12px}
 .stages{margin-top:23px}
-.stage{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid #393939}
-.stage strong{font-size:15px}.stage small{display:block;color:#aaa;margin-top:4px;font-size:12px}.stage>span{color:#bcbcbc;font-size:12px;white-space:nowrap}
-footer{color:#a7a7a7;font-size:12px;line-height:1.5;text-align:center;margin-top:18px}
-@media(max-width:480px){main{width:calc(100% - 36px);margin-top:18px}.book{padding:15px}}
+.stage{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:2px dashed #b5ab99}
+.stage strong{font-size:15px}.stage small{display:block;color:#555;margin-top:4px;font-size:12px}.stage>span{font-weight:800;font-size:12px;white-space:nowrap}
+footer{color:#4e4a44;font-weight:700;font-size:12px;line-height:1.5;text-align:center;margin-top:18px}
+@media(max-width:620px){main{width:calc(100% - 22px);margin-top:12px}.masthead{padding:13px 11px}.book{padding:14px 12px}}
 </style>
 </head>
 <body>
 <main>
-<h1>JAVA CHRONICLES</h1>
-<p class="subtitle">A full-stack Java developer's journey through the GeoSurvey Operations Platform.</p>
+<header class="masthead"><h1>☕ JAVA <em>CHRONICLES</em></h1>
+<p class="subtitle">A full-stack Java developer's journey through the GeoSurvey Operations Platform.</p></header>
 <section class="book">
 <div class="summary"><strong>1 of 2,008 days</strong><span>5.5-year journey</span></div>
 <div role="progressbar" aria-label="Days published" aria-valuemin="0" aria-valuemax="2008" aria-valuenow="1" class="track"><span></span></div>
