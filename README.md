@@ -30,7 +30,7 @@ A fictional, interactive, 5.5-year workplace comic following Alex from Java inte
 - GeoSurvey tracks customer survey projects, datasets, processing, validation, QA and delivery. GIS specialists own the mapping expertise; the Java team builds software.
 - Day 001 established a Java 21 learning environment, first bootstrap class, compiler/runtime distinction, classpath and package-qualified launch, and a verified-setup handoff within the fictional story.
 - Use the existing GIS-Java curriculum as a technical reference, not a rigid textbook sequence; extend the story with full-stack web development as Alex grows.
-- Keep the same dark reading surface, pastel panels, emoji characters, syntax-highlighted copiable code, and Previous/Next controls.
+- Keep the same original cream comic-paper surface, dotted background, black panel outlines, bold comic headings, colorful panels, white speech bubbles, large emoji characters, syntax-highlighted copiable code, and yellow Previous/Next controls.
 - All stories are fictional. Commands and output within the story are illustrative and do not assert actual employer activity. Use synthetic data and avoid private company information.
 - When adding an episode, update the journey index and progress here. Keep each day distinct, technically accurate, and connected to the same evolving project. Do not mark planned episodes as published before creating them.
 
