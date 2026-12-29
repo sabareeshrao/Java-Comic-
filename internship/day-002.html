@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java Chronicles — Internship Day 002: The Project Folder That Looked Like a Maze</title>
+<style>
+:root{
+  --ink:#21212b;--paper:#fffaf0;--yellow:#ffdc55;--red:#ff6668;--mint:#cfe8bc;--sky:#badafb;--purple:#d9c6fc;--shadow:4px 5px 0 var(--ink);
+  font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#eee7db;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#c6baad 0.8px,transparent 0.8px) 0 0/14px 14px;min-height:100vh}
+button{font:inherit}
+.wrap{width:min(100% - 32px,970px);margin:24px auto 40px}
+.masthead{background:var(--ink);color:white;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:3px solid var(--ink);border-radius:12px 12px 0 0}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:var(--yellow);color:var(--ink);width:48px;height:48px;display:grid;place-items:center;font-size:27px;border-radius:8px;transform:rotate(-5deg);flex-shrink:0}
+.brand-text{font-size:clamp(22px,4vw,34px);font-weight:1000;letter-spacing:-1.5px;line-height:1}
+.brand-text em{color:var(--yellow);font-style:normal}
+.issue{font-weight:800;font-size:12px;letter-spacing:.1em;border:1px solid #777;padding:8px 10px;border-radius:5px;text-align:center}
+.book{background:var(--paper);border:3px solid var(--ink);border-top:0;padding:clamp(13px,3.2vw,30px);box-shadow:6px 8px 0 #302f2b}
+.episode{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.episode-name{font-weight:800;font-size:12px;letter-spacing:.055em;text-transform:uppercase}
+.counter{font-weight:800;font-size:12px;color:#555}
+.progress{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:24px}
+.progress button{height:10px;border:1.5px solid var(--ink);border-radius:3px;background:#e4dbcd;padding:0;cursor:pointer}
+.progress button.done{background:var(--yellow)}
+.progress button.current{background:var(--ink)}
+.progress button:focus-visible{outline:3px solid #2171dc;outline-offset:3px}
+.comic-page[hidden]{display:none}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 17px}
+h1{font-family:Impact,"Arial Black",Arial,sans-serif;font-weight:1000;font-size:clamp(32px,5.3vw,55px);line-height:.99;letter-spacing:-.9px;margin:0;text-transform:uppercase;text-shadow:2px 2px 0 var(--yellow)}
+.time{padding:7px 10px;background:var(--yellow);font-size:12px;white-space:nowrap;font-weight:900;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);transform:rotate(2deg)}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.panel{position:relative;isolation:isolate;overflow:hidden;min-height:210px;border:3px solid var(--ink);padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:3px 3px 0 var(--ink)}
+.panel:before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(33,33,43,.15) .8px,transparent .8px) 0 0/7px 7px;mask-image:linear-gradient(130deg,#000,transparent 75%);z-index:-1;pointer-events:none}
+.panel.wide{grid-column:1/-1;min-height:180px}
+.gold{background:#ffe7a0}.blue{background:var(--sky)}.green{background:var(--mint)}.pink{background:#ffbdbd}.purple{background:var(--purple)}.cream{background:#f3e5cd}.teal{background:#a6e4d9}
+.scene{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink)}
+.scene-label{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;background:var(--paper);padding:5px 7px;border:1.5px solid var(--ink)}
+.actors{font-size:clamp(46px,9vw,75px);display:flex;justify-content:center;gap:12px;align-items:center;min-height:85px;line-height:1.2;filter:drop-shadow(2px 3px 0 #2222)}
+.actor-pair{justify-content:space-evenly}
+.fx{font-family:Impact,"Arial Black",Arial,sans-serif;font-size:clamp(23px,4.5vw,40px);font-weight:1000;font-style:italic;text-transform:uppercase;line-height:.95;transform:rotate(-8deg);color:#201e25;text-shadow:-1px -1px 0 white,2px 2px 0 white;max-width:60%;text-align:center}
+.bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px 18px 18px 4px;padding:12px 14px;line-height:1.42;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
+.bubble strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.bubble.right{border-radius:18px 18px 4px 18px;margin-left:10%}
+.bubble.reply{margin-left:8%;background:#fffdf2}
+.narration{font-family:Georgia,serif;font-weight:bold;font-style:italic;line-height:1.4;font-size:14px;border:2px solid var(--ink);background:#fff6d4;padding:8px 10px;transform:rotate(-.5deg);align-self:flex-start}
+.terminal{background:#252b37;color:#f7f2e9;border:2px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:3px 3px 0 #25212b}
+.terminal-top{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px;background:#3b4251;padding:8px 10px;font-weight:700;color:#e0e5ed}
+.dots{color:#ff7474;letter-spacing:2px}
+pre{font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;margin:0;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.kw{color:#ffb4e2}.ann{color:#ffd56a}.str{color:#baf0a5}.comment{color:#a9b6ca}.err{color:#ff9d9d}.ok{color:#b9f3c5}
+.code-panel .actors{min-height:55px;font-size:46px}
+.code-panel.wide .terminal{margin:2px 0}
+.ticket{background:#fffaf0;border:2px solid var(--ink);padding:10px 12px;box-shadow:3px 3px 0 var(--ink);font-size:14px;line-height:1.4}
+.ticket b{font-size:12px;background:var(--blue,#badafb);padding:3px 6px;display:inline-block;margin-bottom:5px}
+.ticket ul{padding-left:18px;margin:5px 0 0}
+.sfx{display:inline-block;background:#ffdc55;border:2px solid var(--ink);font-family:Impact,"Arial Black",Arial,sans-serif;font-weight:1000;font-size:27px;padding:6px 10px;transform:rotate(-4deg);box-shadow:2px 2px 0 var(--ink)}
+.navigation{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:25px;border-top:2px dashed #b5ab99;padding-top:18px}
+.navbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 17px;font-size:15px;font-weight:900;cursor:pointer;border:2px solid var(--ink);background:#fff;border-radius:5px;box-shadow:3px 3px 0 var(--ink);min-height:48px}
+.navbtn.next{background:var(--yellow)}
+.navbtn:disabled{opacity:.36;cursor:not-allowed;box-shadow:none}
+.navbtn:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.navbtn:focus-visible{outline:3px solid #2171dc;outline-offset:4px}
+.pagenum{font-weight:900;font-size:12px;text-align:center}
+footer{margin:18px 0 0;text-align:center;color:#4e4a44;font-size:12px;font-weight:700}
+@media(max-width:620px){
+ .wrap{width:calc(100% - 22px);margin-top:12px}.masthead{padding:13px 11px;gap:6px}.logo{width:36px;height:36px;font-size:21px}.brand{gap:8px}.issue{font-size:10px;padding:6px}.book{padding:14px 12px}.episode-name{font-size:10px}.progress{margin-bottom:20px}.panels{grid-template-columns:1fr;gap:13px}.panel{min-height:unset;padding:12px}.panel.wide{grid-column:auto}.actors{min-height:72px}.page-heading{align-items:flex-start}h1{font-size:34px;max-width:72%}.time{font-size:10px;padding:6px}.bubble{font-size:14px}.navigation{gap:6px}.navbtn{padding:11px 8px;font-size:14px}pre{font-size:12px}.fx{font-size:28px}
+}
+@media(prefers-reduced-motion:no-preference){.comic-page:not([hidden]){animation:arrive .22s ease-out}@keyframes arrive{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media print{body{background:white}.wrap{width:100%;margin:0}.book{box-shadow:none}.progress,.navigation,footer,.counter{display:none}.comic-page[hidden]{display:block}.comic-page{break-before:page}.comic-page:first-of-type{break-before:auto}.panel{break-inside:avoid}}
+
+.journey-link{display:inline-block;color:var(--ink);font-weight:800;font-size:12px;margin:0 0 10px;text-decoration:none}
+.journey-link:hover{text-decoration:underline}.journey-link:focus-visible,.copy:focus-visible{outline:3px solid #2171dc;outline-offset:3px}
+.end-link{color:var(--ink);font-weight:900;text-decoration:none}.end-link:hover{text-decoration:underline}
+.code-meta{min-width:0;flex:1;overflow-wrap:anywhere}
+.code-language{display:none}.code-file{overflow-wrap:anywhere}
+.copy{color:#e0e5ed;font:inherit;font-size:10px;border:1px solid #778195;background:transparent;border-radius:3px;padding:3px 5px;cursor:pointer;flex-shrink:0;min-height:24px}
+.copy:hover{background:#252b37}.copy-symbol:before{content:"Copy"}.copy.copied{color:#b9f3c5}
+.method{color:#f7f2e9}
+@media(max-width:620px){.brand-text{font-size:clamp(19px,5.5vw,26px)}.issue{white-space:nowrap}.time{flex-shrink:0}}
+@media print{.journey-link,.copy{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="journey-link" href="https://github.com/sabareeshrao/Java-Comic-/blob/main/index.html">← All episodes</a>
+<header class="masthead">
+  <div class="brand"><div class="logo" aria-hidden="true">☕</div><div class="brand-text">JAVA <em>CHRONICLES</em></div></div>
+  <div class="issue">INTERNSHIP<br>DAY 002 / 183</div>
+</header>
+<div class="book">
+<div class="episode"><span class="episode-name">The Project Folder That Looked Like a Maze</span><span class="counter" id="counter" aria-live="polite">Page 1 of 8</span></div>
+<nav class="progress" id="progress" aria-label="Jump to comic page"></nav>
+<article class="comic-page" aria-labelledby="p1">
+<div class="page-heading"><h1 id="p1" tabindex="-1">The folder maze.</h1><span class="time">9:00 AM</span></div>
+<div class="panels">
+<section class="panel gold">
+<div class="scene"><span class="scene-label">Day two • At the desk</span></div>
+<div class="actors">👨‍💻 ☕</div>
+<div class="bubble"><strong>Alex · Java Intern</strong>Yesterday I printed one line. Today I&#x27;m opening the whole project. Surely it can&#x27;t be that complicated.</div>
+</section>
+<section class="panel purple">
+<div class="actors actor-pair">👨‍💻 📁 <span class="sfx">OH NO!</span></div>
+<div class="bubble"><strong>Alex</strong>src? pom.xml? out? Why are there so many folders already? Where do I even write Java?</div>
+</section>
+<section class="panel blue">
+<div class="actors">🧔 💻</div>
+<div class="bubble"><strong>Sam · Senior Java Developer</strong>Before changing code, understand the project structure. Open the root folder, not a random .java file.</div>
+</section>
+<section class="panel green">
+<div class="actors">👨‍💻 🗺️</div>
+<div class="bubble"><strong>Alex</strong>A map for the project that makes maps. Very appropriate.</div>
+</section>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p2">
+<div class="page-heading"><h1 id="p2" tabindex="-1">What lives where?</h1><span class="time">9:30 AM</span></div>
+<div class="panels">
+<section class="panel blue">
+<div class="actors">🧔 📂</div>
+<div class="bubble"><strong>Sam</strong>The Maven project keeps application source in src/main/java. Tests will live in src/test/java. Remember yesterday&#x27;s out folder? That&#x27;s generated.</div>
+</section>
+<section class="panel cream code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Text</span><span class="code-file">Project root · simplified view</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Text code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>GIS-Java/
+├── pom.xml
+├── .gitignore
+└── src/
+    └── main/
+        └── java/
+            └── com/gisjava/bootstrap/
+                └── GeoSurveyBootstrap.java</pre></div>
+<div class="bubble"><strong>Alex</strong>The folder matches the package we used yesterday!</div>
+</section>
+<section class="panel gold code-panel wide">
+<div class="actors">👨‍💻 💡</div>
+<div class="bubble"><strong>Sam</strong>pom.xml declares the project identity and build settings. This project targets Java 21. No Spring Boot yet.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">XML</span><span class="code-file">pom.xml · properties excerpt</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy XML code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>&lt;properties&gt;
+    &lt;maven.compiler.release&gt;21&lt;/maven.compiler.release&gt;
+    &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+&lt;/properties&gt;</pre></div>
+</section>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p3">
+<div class="page-heading"><h1 id="p3" tabindex="-1">A real ticket!</h1><span class="time">10:05 AM</span></div>
+<div class="panels">
+<section class="panel purple">
+<div class="scene"><span class="scene-label">Stand-up</span></div>
+<div class="actors">👩‍💼 📋</div>
+<div class="bubble"><strong>Maya · Team Lead</strong>Operations needs a way to identify a survey project. Start with a small console example. We&#x27;ll connect it to a database much later.</div>
+</section>
+<section class="panel blue">
+<div class="ticket"><b>JIRA · GEO-I-002</b><br><strong>Display a survey project</strong><ul><li>Store a project code and project name together.</li><li>Print one readable project summary.</li><li>Keep the startup program separate from the project data.</li></ul></div>
+<div class="bubble"><strong>Alex</strong>Okay. So two pieces of information, one printed line.</div>
+</section>
+<section class="panel gold code-panel">
+<div class="actors">👨‍💻 ⌨️</div>
+<div class="bubble"><strong>Alex</strong>Easy! I&#x27;ll add two strings to main and concatenate them.</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">First thought · fragment</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>String code = <span class="str">&quot;SUR-001&quot;</span>;
+String name = <span class="str">&quot;North Ridge Survey&quot;</span>;
+System.out.println(code + <span class="str">&quot; | &quot;</span> + name);</pre></div>
+</section>
+<section class="panel pink">
+<div class="actors">🧔 ✋</div>
+<div class="bubble"><strong>Sam</strong>Wait. What happens when we need fifty projects? A Java class can represent a project as one object. Let&#x27;s give the data its own home.</div>
+</section>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p4">
+<div class="page-heading"><h1 id="p4" tabindex="-1">A class of its own.</h1><span class="time">11:15 AM</span></div>
+<div class="panels">
+<section class="panel purple">
+<div class="actors">🧔 👨‍💻</div>
+<div class="bubble"><strong>Sam</strong>Create a domain package. That&#x27;s where we&#x27;ll model the survey application&#x27;s business objects.</div>
+</section>
+<section class="panel green">
+<div class="actors">👨‍💻 💡</div>
+<div class="bubble"><strong>Alex</strong>A SurveyProject object should hold its own code and name. I&#x27;ll let the constructor set both.</div>
+</section>
+<section class="panel blue code-panel wide">
+<div class="scene"><span class="scene-label">New file · domain model</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">src/main/java/com/gisjava/domain/SurveyProject.java</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.domain;
+
+<span class="kw">public</span> <span class="kw">class</span> SurveyProject {
+    <span class="kw">private</span> <span class="kw">final</span> String code;
+    <span class="kw">private</span> <span class="kw">final</span> String name;
+
+    <span class="kw">public</span> SurveyProject(String code, String name) {
+        <span class="kw">this</span>.code = code;
+        <span class="kw">this</span>.name = name;
+    }
+
+    <span class="kw">public</span> String summary() {
+        <span class="kw">return</span> code + <span class="str">&quot; | &quot;</span> + name;
+    }
+}</pre></div>
+<div class="bubble"><strong>Alex</strong>Private fields stop other classes from directly changing them. final prevents reassignment. summary() formats the values together.</div>
+</section>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p5">
+<div class="page-heading"><h1 id="p5" tabindex="-1">Who is SurveyProject?</h1><span class="time">1:10 PM</span></div>
+<div class="panels">
+<section class="panel gold">
+<div class="actors">👨‍💻 🍕</div>
+<div class="bubble"><strong>Alex</strong>Back from lunch! Let&#x27;s use my new class in yesterday&#x27;s bootstrap.</div>
+</section>
+<section class="panel blue code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">GeoSurveyBootstrap.java · added lines</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>SurveyProject project =
+    <span class="kw">new</span> SurveyProject(<span class="str">&quot;SUR-001&quot;</span>, <span class="str">&quot;North Ridge Survey&quot;</span>);
+
+System.out.println(project.summary());</pre></div>
+<div class="bubble"><strong>Alex</strong>Now compile both source files.</div>
+</section>
+<section class="panel pink code-panel wide">
+<div class="actors actor-pair">😱 💥 <span class="sfx">COMPILE ERROR!</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Compiler output · excerpt</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="err">error: cannot find symbol</span>
+    SurveyProject project =
+    ^
+  symbol:   class SurveyProject
+  location: class GeoSurveyBootstrap</pre></div>
+<div class="bubble"><strong>Alex</strong>But I created the class literally ten minutes ago!</div>
+</section>
+<section class="panel purple">
+<div class="actors">🧔 🔍</div>
+<div class="bubble"><strong>Sam</strong>The two classes live in different packages. The bootstrap needs an import, or it must use the fully qualified class name.</div>
+</section>
+<section class="panel green">
+<div class="actors">👨‍💻 🤦</div>
+<div class="bubble"><strong>Alex</strong>Yesterday I forgot the package name when launching. Today I forgot the import when compiling. Java and I are building a relationship.</div>
+</section>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p6">
+<div class="page-heading"><h1 id="p6" tabindex="-1">Two files. One build.</h1><span class="time">2:15 PM</span></div>
+<div class="panels">
+<section class="panel blue code-panel wide">
+<div class="scene"><span class="scene-label">The corrected bootstrap</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Java</span><span class="code-file">src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Java code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="kw">package</span> com.gisjava.bootstrap;
+
+<span class="kw">import</span> com.gisjava.domain.SurveyProject;
+
+<span class="kw">public</span> <span class="kw">class</span> GeoSurveyBootstrap {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> main(String[] args) {
+        System.out.println(<span class="str">&quot;GeoSurvey Operations Platform is ready.&quot;</span>);
+
+        SurveyProject project =
+            <span class="kw">new</span> SurveyProject(<span class="str">&quot;SUR-001&quot;</span>, <span class="str">&quot;North Ridge Survey&quot;</span>);
+
+        System.out.println(project.summary());
+    }
+}</pre></div>
+<div class="bubble"><strong>Alex</strong>Added the import. The bootstrap now creates a domain object and calls its method.</div>
+</section>
+<section class="panel cream code-panel">
+<div class="actors">👨‍💻 ⌨️</div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal · from project root</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>javac -d out \
+  src/main/java/com/gisjava/domain/SurveyProject.java \
+  src/main/java/com/gisjava/bootstrap/GeoSurveyBootstrap.java
+
+java -cp out com.gisjava.bootstrap.GeoSurveyBootstrap</pre></div>
+<div class="bubble"><strong>Alex</strong>Compile both classes into out, then run the fully qualified bootstrap class.</div>
+</section>
+<section class="panel green code-panel">
+<div class="actors actor-pair">💻 🎉 <span class="sfx">IT WORKS!</span></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Terminal</span><span class="code-file">Expected output</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Terminal code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre><span class="ok">GeoSurvey Operations Platform is ready.</span>
+<span class="ok">SUR-001 | North Ridge Survey</span></pre></div>
+<div class="bubble"><strong>Alex</strong>One object. One summary. Zero errors!</div>
+</section>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p7">
+<div class="page-heading"><h1 id="p7" tabindex="-1">Don&#x27;t commit the mess.</h1><span class="time">4:10 PM</span></div>
+<div class="panels">
+<section class="panel purple">
+<div class="actors">🧔 🔀</div>
+<div class="bubble"><strong>Sam</strong>Before we call it done, check what changed. Source and useful configuration belong in Git. Compiler output does not.</div>
+</section>
+<section class="panel blue code-panel">
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Text</span><span class="code-file">.gitignore · ensure these entries exist</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Text code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>out/
+target/</pre></div>
+<div class="terminal"><div class="terminal-top"><span class="code-meta"><span class="code-language">Bash</span><span class="code-file">Terminal · review changes</span></span><span class="dots" aria-hidden="true">● ● ●</span><button type="button" class="copy" aria-label="Copy Bash code" title="Copy code"><span class="copy-symbol" aria-hidden="true"></span></button></div><pre>git status --short
+git diff --stat
+git diff</pre></div>
+<div class="bubble"><strong>Alex</strong>I&#x27;ll inspect the modified bootstrap and the new domain source. git diff won&#x27;t show the contents of untracked files yet, so I&#x27;ll review those separately.</div>
+</section>
+<section class="panel green">
+<div class="actors">👩‍💼 ✅</div>
+<div class="bubble"><strong>Maya</strong>I can see the project summary in the local demonstration. Nice first feature. No database needed, just as we asked.</div>
+</section>
+<section class="panel gold">
+<div class="actors">👨‍💻 😎</div>
+<div class="bubble"><strong>Alex</strong>Yesterday: Hello world. Today: a tiny business object. At this rate the company will have a whole platform by Friday.</div>
+<div class="bubble reply"><strong>Sam</strong>That&#x27;s not how estimates work.</div>
+</section>
+</div>
+</article>
+<article class="comic-page" aria-labelledby="p8">
+<div class="page-heading"><h1 id="p8" tabindex="-1">The mentor&#x27;s question.</h1><span class="time">5:20 PM</span></div>
+<div class="panels">
+<section class="panel purple">
+<div class="actors">🧔 🤔</div>
+<div class="bubble"><strong>Sam</strong>An interviewer asks why you separated SurveyProject from the startup code. What would you say?</div>
+</section>
+<section class="panel blue">
+<div class="actors">👨‍💻 💭</div>
+<div class="bubble"><strong>Alex</strong>The bootstrap starts the application. SurveyProject represents a business entity. Separating them keeps the project data and its behavior together and lets other parts of the application use it.</div>
+</section>
+<section class="panel green">
+<div class="actors">🧔 👏</div>
+<div class="bubble"><strong>Sam</strong>Good. But what happens if operations sends an empty project code? Your constructor accepts it.</div>
+<div class="bubble reply"><strong>Alex</strong>Wait... that wasn&#x27;t in the ticket!</div>
+</section>
+<section class="panel gold">
+<div class="actors">👨‍💻 😅 🌇</div>
+<div class="bubble"><strong>Alex · thinking</strong>Two days in. Apparently good code is never really done.</div>
+<div class="narration">End of Internship · Day 002. Tomorrow: the empty project code.</div>
+<a class="end-link" href="https://github.com/sabareeshrao/Java-Comic-/blob/main/index.html">← Return to the journey</a>
+</section>
+</div>
+</article>
+<noscript><p>JavaScript is disabled, so all pages are displayed above.</p></noscript>
+<nav class="navigation" aria-label="Comic navigation">
+  <button type="button" id="prev" class="navbtn" disabled>← Previous</button>
+  <span class="pagenum" id="pagenum" aria-live="polite">1 / 8</span>
+  <button type="button" id="next" class="navbtn next">Next →</button>
+</nav>
+</div>
+<footer>Fictional workplace simulation · Modern Java 21 learning environment · Demonstration commands and illustrative output. Use Previous / Next or keyboard arrows.</footer>
+</main>
+<script>
+(() => {
+  const pages = [...document.querySelectorAll('.comic-page')];
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const counter = document.getElementById('counter');
+  const pagenum = document.getElementById('pagenum');
+  const progress = document.getElementById('progress');
+  let page = 0;
+  const dots = pages.map((p,i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Go to page ' + (i + 1));
+    b.title = 'Page ' + (i+1) + ': ' + p.querySelector('h1').textContent;
+    b.addEventListener('click', () => show(i,true));
+    progress.appendChild(b);
+    return b;
+  });
+  function show(n, move) {
+    page = Math.max(0, Math.min(pages.length-1,n));
+    pages.forEach((p,i) => { p.hidden = i !== page; });
+    dots.forEach((d,i) => {
+      d.classList.toggle('done',i<page);
+      d.classList.toggle('current',i===page);
+      if(i===page) d.setAttribute('aria-current','page');
+      else d.removeAttribute('aria-current');
+    });
+    prev.disabled = page===0;
+    next.disabled = page===pages.length-1;
+    counter.textContent = 'Page ' + (page+1) + ' of ' + pages.length;
+    pagenum.textContent = (page+1) + ' / ' + pages.length;
+    if(move) {
+      pages[page].querySelector('h1').focus({preventScroll:true});
+      document.querySelector('.book').scrollIntoView({behavior:'auto',block:'start'});
+    }
+  }
+  prev.addEventListener('click',()=>show(page-1,true));
+  next.addEventListener('click',()=>show(page+1,true));
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat) return;
+    if(e.key==='ArrowLeft'&&page>0){e.preventDefault();show(page-1,true);}
+    if(e.key==='ArrowRight'&&page<pages.length-1){e.preventDefault();show(page+1,true);}
+  });
+  show(0,false);
+  document.querySelectorAll('.copy').forEach(button => {
+    button.addEventListener('click', async () => {
+      const code = button.closest('.terminal').querySelector('pre').textContent;
+      let copied = false;
+      try {
+        if (navigator.clipboard) { await navigator.clipboard.writeText(code); copied = true; }
+      } catch (_) {}
+      if (!copied) {
+        const field = document.createElement('textarea');
+        field.value = code;
+        field.style.position = 'fixed'; field.style.opacity = '0';
+        document.body.appendChild(field); field.select();
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        field.remove();
+      }
+      if (copied) {
+        button.classList.add('copied'); button.textContent = 'Copied';
+        button.setAttribute('aria-label', 'Code copied');
+        setTimeout(() => {
+          button.innerHTML = '<span class="copy-symbol" aria-hidden="true"></span>';
+          button.classList.remove('copied');
+          button.setAttribute('aria-label', 'Copy code');
+        }, 1600);
+      } else {
+        button.title = 'Copy unavailable. Select the code manually.';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
